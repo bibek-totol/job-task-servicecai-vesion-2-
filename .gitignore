@@ -80,3 +80,6 @@ $RECYCLE.BIN/
 # Playwright MCP artifacts
 .playwright-mcp/
 
+# Runtime deployment state (blue/green active slot & Caddy upstream)
+.deploy/
+

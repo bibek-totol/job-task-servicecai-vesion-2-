@@ -1,0 +1,8 @@
+# Keep Linux LF line endings for Docker & shell scripts
+*.sh text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+docker-compose.yml text eol=lf
+Caddyfile text eol=lf
+*.caddy text eol=lf
+

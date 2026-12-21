@@ -47,8 +47,9 @@ export const config = {
      * - _next/static (static chunks, css)
      * - _next/image (image optimization API)
      * - assets/ (public logos, marks, icons)
+     * - api/health (Docker / reverse-proxy healthcheck)
      * - favicon.ico, sitemap.xml, robots.txt
      */
-    "/((?!_next/static|_next/image|assets|favicon.ico|sitemap.xml|robots.txt).*)",
+    "/((?!_next/static|_next/image|assets|api/health|favicon.ico|sitemap.xml|robots.txt).*)",
   ],
 };

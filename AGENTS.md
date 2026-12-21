@@ -336,3 +336,53 @@ job-task-service-cai/
 7. **Forms:** Implement `FormBlock` and the 7 dedicated form pages + 2 inline forms.
 8. **Responsive Quality Gate:** Test every page at **1440px** (desktop) and **390px** (mobile). Verify no horizontal scrollbars and ensure dropdown menus work with both mouse and keyboard.
 9. **Build Verification:** Run `npm run lint` and `npm run build`. Fix any TypeScript or ESLint errors. Ensure clean output.
+
+---
+
+## 10. Production Server Configuration
+
+Snapshot recorded from `./sysinfo.sh` on `2026-12-21 10:27:37 UTC`.
+
+### System & OS
+| Property | Value |
+|---|---|
+| **Hostname** | `srv2295089.hstgr.cloud` |
+| **OS** | Ubuntu 24.04.5 LTS |
+| **Kernel** | `Linux 6.8.0-155-generic x86_64 GNU/Linux` |
+| **Virtualization** | `kvm` |
+| **Public IPv4** | `191.215.59.33` (`/24`, default gateway `191.215.59.254` via `eth0`) |
+| **IPv6** | `2a02:4780:63:a72a::1/48` (link-local `fe80::cee8:d4ff:fec8:1531/64`) |
+| **DNS Resolver** | `127.0.0.53` (`systemd-resolved`) |
+
+### Compute & Memory
+| Resource | Specification |
+|---|---|
+| **CPU** | 2 vCPUs (`x86_64`), AMD EPYC 9354P 32-Core Processor (1 socket, 2 cores, 1 thread/core) |
+| **RAM** | `7.8 GiB` total (`~469 MiB` used, `~7.3 GiB` available at baseline) |
+| **Swap** | `0 B` (not configured) |
+
+### Storage & Inodes
+| Mount | Device | Type | Size | Used | Avail | Use% | Inodes (Used / Total) |
+|---|---|---|---|---|---|---|---|
+| `/` | `/dev/sda1` | `ext4` | `96G` | `1.5G` | `95G` | `2%` | `41K / 13M` (`1%`) |
+| `/boot` | `/dev/sda16` | `ext4` | `881M` | `63M` | `756M` | `8%` | `600 / 58K` (`2%`) |
+| `/boot/efi` | `/dev/sda15` | `vfat` | `105M` | `6.2M` | `99M` | `6%` | — |
+
+Block device: `sda` (`100G` disk: `sda1` 99G, `sda14` 4M, `sda15` 106M, `sda16` 913M).
+
+### Runtime, Services & Network Exposure
+| Component | Status |
+|---|---|
+| **Docker** | Installed & running (`dockerd` + `containerd`), `docker0` (`172.17.0.1/16`) down, **0 containers** running |
+| **Firewall** | `inactive` (configure `ufw` to allow only `22`, `80`, `443` before production launch) |
+| **Failed systemd units** | None |
+| **Public listening ports** | TCP `22` (`0.0.0.0:22`, `[::]:22` — `sshd`) |
+| **Loopback listening ports** | TCP/UDP `53` (`systemd-resolve`), UDP `1721` & TCP `65529` (`monarx-agent`) |
+| **Other background agents** | `monarx-agent`, `unattended-upgrades`, `qemu-ga` |
+
+### Baseline Deployment Notes
+- No HTTP/HTTPS reverse proxy (ports `80`/`443`) or application containers are deployed yet.
+- Consider enabling swap (e.g., 2–4 GiB swapfile) as a safety buffer during `next build` on a 2-vCPU / 7.8 GiB host.
+- Enable the host firewall before exposing web services publicly.
+- Restrict/harden SSH access (key-based login, disable root password auth if not already configured).
+- Do not commit secrets or private keys to this repository.

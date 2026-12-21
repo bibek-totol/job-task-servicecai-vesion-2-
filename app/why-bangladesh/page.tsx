@@ -20,13 +20,13 @@ import {
 export const metadata: Metadata = {
   title: "Why Bangladesh for Offshore CX | Servicechai",
   description:
-    "Up to 30% lower cost than India and the Philippines, ~10% attrition and COPC-compliant quality. See the full case for Bangladesh.",
+    "Up to 30% lower cost than India and the Philippines, ~15% attrition and COPC-compliant quality. See the full case for Bangladesh.",
 };
 
 const ATTRITION_ROWS = [
-  ["Servicechai, Bangladesh", <span key="0" className="num">~10%</span>, "Servicechai operating data"],
+  ["Servicechai, Bangladesh", <span key="0" className="num">~15%</span>, "Servicechai operating data"],
   ["Philippines contact centres", "31%", "CCAP, 2022"],
-  ["India BPM industry", "25–30%", "Nasscom–Deloitte BPM Survey 2024"],
+  ["India BPM industry", "25–30%", "Nasscom–Deloitte BPM Survey 2025"],
   ["Contact centres worldwide", "30–45%", "Insignia Resources, 2025"],
 ];
 
@@ -75,9 +75,7 @@ const WHY_FAQ = [
           Our agents serve customers in English and Bangla. Our agentic AI platform
           covers 75+ languages.
         </p>
-        <p>
-          <Todo>Add any other languages your human agents cover</Todo>
-        </p>
+
       </>
     ),
   },
@@ -105,16 +103,7 @@ const WHY_FAQ = [
       </p>
     ),
   },
-  {
-    question: "How do contracts and payments work?",
-    answer: (
-      <p>
-        <Todo>
-          Confirm the contracting entity, billing currency and payment terms
-        </Todo>
-      </p>
-    ),
-  },
+
   {
     question: "Can we visit before we sign?",
     answer: (
@@ -137,9 +126,7 @@ const WHY_FAQ = [
           Fitted-out seats are held ready in both centres, and ramps run in
           hiring waves.
         </p>
-        <p>
-          <Todo>Add your best ramp example</Todo>
-        </p>
+
       </>
     ),
   },
@@ -158,7 +145,7 @@ export default function WhyBangladeshPage() {
             <span className="accent">Teams that stay.</span>
           </>
         }
-        intro="India and the Philippines built the offshore CX industry. Today, rising wages and attrition of around 30% a year eat into the savings they were chosen for. Bangladesh is the next step — without trading away quality."
+        intro="Traditional offshore destinations made CX outsourcing mainstream. But as they've matured, rising wages and attrition of around 30% a year have eroded the savings that drew companies there. Bangladesh is the next step, without trading away quality."
         buttons={[
           <Button key="call" href="/contact/book-a-call" variant="mint" arrow>
             Book a discovery call
@@ -179,13 +166,10 @@ export default function WhyBangladeshPage() {
                 Up to 30% lower cost to serve
               </h2>
               <p className="lede">
-                For comparable delivery, a Servicechai team costs about 25% less
-                than India and 28–30% less than the Philippines, on a fully loaded
+                For comparable delivery, a Servicechai team costs less
+                than the traditional offshore destinations on a fully loaded
                 cost per FTE.{" "}
-                <Todo>
-                  Confirm what “fully loaded” includes: salaries, facility,
-                  technology, management
-                </Todo>
+
               </p>
               <p style={{ fontWeight: 600, color: "var(--ink-strong)" }}>
                 Where the saving comes from
@@ -193,8 +177,8 @@ export default function WhyBangladeshPage() {
               <CheckList
                 items={[
                   "A lower wage and facility base than the two established hubs",
-                  "Lower attrition: at around 10%, you pay to hire and train far fewer replacements",
-                  "Seats already fitted out in two centres, so there is no build-out cost to start",
+                  "Lower attrition: at around 15%, you pay to hire and train far fewer replacements",
+
                 ]}
               />
               <div>
@@ -210,11 +194,11 @@ export default function WhyBangladeshPage() {
               <div className="cost-tiles">
                 <div className="cost-tile">
                   <strong>~25%</strong>
-                  <span>below India</span>
+                  <span>below Traditional hub 1</span>
                 </div>
                 <div className="cost-tile">
                   <strong>28–30%</strong>
-                  <span>below the Philippines</span>
+                  <span>below Traditional hub 2</span>
                 </div>
               </div>
               <p className="fineprint">Indicative fully loaded cost per FTE for comparable delivery.</p>
@@ -230,7 +214,7 @@ export default function WhyBangladeshPage() {
             eyebrow="2 · Teams that stay"
             title={
               <>
-                Around 10% attrition, against <span className="nowrap">30–45%</span> worldwide
+                Around 15% attrition, against <span className="nowrap">30–45%</span> worldwide
               </>
             }
             lede="Every agent who leaves takes product knowledge with them and costs weeks of hiring and training to replace. Low attrition is what protects quality on complex, policy-heavy queues."
@@ -258,10 +242,10 @@ export default function WhyBangladeshPage() {
                 885,000
               </p>
               <p style={{ fontSize: "18px" }}>
-                unemployed university graduates in Bangladesh in 2024 — a deep pool to hire from.
+                unemployed university graduates in Bangladesh in 2025 — a deep pool to hire from.
               </p>
               <p className="source-note">
-                Source: Bangladesh Bureau of Statistics, Labour Force Survey 2024
+                Source: Bangladesh Bureau of Statistics, Labour Force Survey 2025
               </p>
             </div>
 
@@ -336,9 +320,8 @@ export default function WhyBangladeshPage() {
                   items={[
                     "Two geo-redundant centres in Dhaka and Chattogram; either can carry the other’s volume",
                     "Work-from-home capable and tested against our business continuity plan",
-                    <Todo key="power">
-                      Confirm backup power (UPS and generator) and redundant internet links at each site
-                    </Todo>,
+                    "3 layered power supply",
+                    "High availability network devices"
                   ]}
                 />
               }

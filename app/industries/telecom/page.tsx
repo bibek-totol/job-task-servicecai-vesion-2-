@@ -1,12 +1,26 @@
 import type { Metadata } from 'next';
 import { IndustryVerticalTemplate, type IndustryConfig } from '@/components/sections/IndustryVerticalTemplate';
-import { Todo } from '@/components/ui';
 
 export const metadata: Metadata = {
   title: 'Telecom Customer Experience Outsourcing | Servicechai',
   description:
     'Inbound care, provisioning, billing support, retention and outbound campaigns for telecom operators, delivered 24×7 from Bangladesh.',
 };
+
+const telecomProofStats = [
+  {
+    value: '4 hrs → 3 min',
+    label: 'public response time on social media',
+  },
+  {
+    value: '61% → 95%',
+    label: 'accuracy of escalations',
+  },
+  {
+    value: '99.7%',
+    label: 'service level',
+  },
+];
 
 const telecomConfig: IndustryConfig = {
   slug: 'telecom',
@@ -25,9 +39,14 @@ const telecomConfig: IndustryConfig = {
   side: {
     label: 'Proof',
     content: (
-      <Todo>
-        Suggested: “Ramped a 600+ seat telecom programme in X weeks.” Confirm the figure and that it can be published without naming the client
-      </Todo>
+      <ul className="proof-stats">
+        {telecomProofStats.map((stat) => (
+          <li key={stat.label}>
+            <span className="proof-stat-value">{stat.value}</span>
+            <span className="proof-stat-label">{stat.label}</span>
+          </li>
+        ))}
+      </ul>
     ),
   },
   primaryAction: {

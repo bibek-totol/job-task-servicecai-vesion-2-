@@ -32,7 +32,7 @@ export default function InvestorsPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "Investors" }]}
         eyebrow="Investors"
         title="Building a global CX company from Bangladesh"
-        intro="Global brands are looking beyond India and the Philippines for customer experience delivery. We are building the company they choose in Bangladesh: AI-augmented, certified and already running at scale."
+        intro="Global brands are looking beyond traditional offshore destinations. We have built and now scaling the company they choose in Bangladesh: AI-augmented, certified and already running at scale."
         buttons={[
           <Button key="enquiry" href="/investors/enquiry" variant="mint" arrow>
             Investor enquiry
@@ -56,7 +56,7 @@ export default function InvestorsPage() {
                 <>
                   Offshore CX is a proven model, and buyers want lower cost and lower
                   attrition than the established hubs now offer.{" "}
-                  <Todo>Add a market-size figure with its source, if wanted</Todo>
+
                 </>
               }
               iconName="globe"
@@ -81,7 +81,7 @@ export default function InvestorsPage() {
       </section>
 
       {/* Milestones */}
-      <section className="section section-ground">
+      {/* <section className="section section-ground">
         <div className="container">
           <SectionHead
             eyebrow="Milestones"
@@ -94,10 +94,10 @@ export default function InvestorsPage() {
             caption="Servicechai milestones, newest first"
           />
         </div>
-      </section>
+      </section> */}
 
       {/* Governance */}
-      <section className="section section-white">
+      {/* <section className="section section-white">
         <div className="container">
           <div className="split" style={{ alignItems: "start" }}>
             <SectionHead
@@ -121,7 +121,7 @@ export default function InvestorsPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CTA */}
       <CtaBand

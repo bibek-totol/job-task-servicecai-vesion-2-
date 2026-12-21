@@ -86,7 +86,7 @@ export default function GlobalCapabilityCentresPage() {
           <div className="grid grid-4">
             <Card
               title="Access to talent"
-              text="Nearly 900,000 university graduates were looking for work in 2024. We hire, train and keep them, at around 10% attrition."
+              text="Nearly 900,000 university graduates were looking for work in 2025. We hire, train and keep them, at around 15% attrition."
               iconName="people"
             />
             <Card

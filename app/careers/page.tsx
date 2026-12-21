@@ -60,7 +60,7 @@ export default function CareersPage() {
           <SectionHead
             eyebrow="Why people stay"
             title="A team people choose to stay with"
-            lede="Our attrition is around 10% a year, a fraction of the industry average. That comes from how we hire, train and grow people."
+            lede="Our attrition is around 15% a year, a fraction of the industry average. That comes from how we hire, train and grow people."
           />
 
           <div className="grid grid-4">

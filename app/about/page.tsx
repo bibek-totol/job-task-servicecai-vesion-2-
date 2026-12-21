@@ -15,14 +15,118 @@ import { Icon } from "@/components/icons";
 export const metadata: Metadata = {
   title: "About Servicechai | CX Management from Bangladesh",
   description:
-    "Servicechai BD Limited runs customer experience, BPM and GCC operations from Dhaka and Chattogram, led by a team with 140+ years of experience.",
+    "Servicechai runs customer experience, BPM and GCC operations from Dhaka and Chattogram, led by a team with 140+ years of experience.",
 };
 
 const STATS = [
   { value: "500+", label: "professionals" },
   { value: "30,000", label: "sq ft" },
-  { value: "~10%", label: "attrition" },
+  { value: "~15%", label: "attrition" },
   { value: "140+", label: "years of leadership experience" },
+];
+
+const COMPANY_VALUES = [
+  {
+    title: "Respect",
+    description: "We value every individual and foster inclusive collaboration.",
+    icon: (
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+        <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+        <path d="m21 3 1 11h-2" />
+        <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+        <path d="M3 4h8" />
+      </svg>
+    ),
+  },
+  {
+    title: "Accountability",
+    description: "We take responsibility for our actions and commitments.",
+    icon: (
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <rect width="14" height="18" x="5" y="3" rx="2" />
+        <path d="m9 9 1.5 1.5L13 8" />
+        <path d="m9 14 1.5 1.5L13 13" />
+        <path d="M15 9h1" />
+        <path d="M15 14h1" />
+      </svg>
+    ),
+  },
+  {
+    title: "Integrity",
+    description: "We act with honesty, transparency, and ethics-always.",
+    icon: (
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+      </svg>
+    ),
+  },
+  {
+    title: "Innovation",
+    description: "We embrace change and continuously look for better solutions.",
+    icon: (
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+        <path d="M9 18h6" />
+        <path d="M10 22h4" />
+      </svg>
+    ),
+  },
+  {
+    title: "Excellence",
+    description: "We strive for the highest standards in everything we do.",
+    icon: (
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+      </svg>
+    ),
+  },
 ];
 
 const LEADERS_EXEC = [
@@ -41,29 +145,8 @@ const LEADERS_EXEC = [
   {
     initials: "SI",
     name: "Sydul Islam",
-    role: "VP, Chief of Staff & Strategy",
+    role: "VP - Strategy, Chief of Staff ",
     bio: "25+ years in CX strategy, workforce management, data analytics and business support. Formerly Genex, Robi and Kallol Group of Industries.",
-  },
-  {
-    initials: "SP",
-    name: "Shah Paran",
-    role: "Head of Service Delivery",
-    bio: "15+ years in CX, building and running large regional and international contact centres. Formerly Genex, Digicon and Airtel.",
-  },
-];
-
-const LEADERS_DELIVERY = [
-  {
-    initials: "DC",
-    name: "Darshan R Chowdhury",
-    role: "Senior Manager, Service Delivery",
-    bio: "11+ years in CX, service delivery and business transitions, with workforce planning and QA. Formerly Genex Infosys.",
-  },
-  {
-    initials: "TH",
-    name: "Tapas Howlader",
-    role: "Senior Manager, Learning & Development",
-    bio: "20+ years across customer experience, operations and capability development. Formerly DHL Express, Banglalink, Citycell and Grameen Health-Tech.",
   },
   {
     initials: "IS",
@@ -71,11 +154,32 @@ const LEADERS_DELIVERY = [
     role: "General Manager, IT",
     bio: "16+ years in IT infrastructure, network security, DC operations and digital transformation. Formerly Qubee, Samsung C&T, Bashundhara Group and Genex Infosys.",
   },
+];
+
+const LEADERS_DELIVERY = [
+  {
+    initials: "SP",
+    name: "Shah Paran",
+    role: "Head of Service Delivery",
+    bio: "15+ years in CX, building and running large regional and international contact centres. Formerly Genex, Digicon and Airtel.",
+  },
+  {
+    initials: "TH",
+    name: "Tapas Howlader",
+    role: "Head, Learning & Development",
+    bio: "20+ years across customer experience, operations and capability development. Formerly DHL Express, Banglalink, Citycell and Grameen Health-Tech.",
+  },
+  {
+    initials: "DC",
+    name: "Darshan R Chowdhury",
+    role: "Site Head, Service Delivery - Chattogram",
+    bio: "11+ years in CX, service delivery and business transitions, with workforce planning and QA. Formerly Genex Infosys.",
+  },
   {
     initials: "RR",
     name: "Raihana Rafiq",
     role: "Senior Manager, People & Culture",
-    bio: "12+ years in workplace culture, engagement and talent development — the work behind our low attrition. Formerly Genex and SSL.",
+    bio: "12+ years in workplace culture, engagement and talent development — the work behind our low attrition. Formerly Genex, Riseup Labs and SSL.",
   },
 ];
 
@@ -123,7 +227,7 @@ export default function AboutPage() {
         crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
         eyebrow="About Servicechai"
         title="Experience, reimagined"
-        intro="Servicechai BD Limited is a customer experience management company. We run customer care, agentic AI and back-office operations for brands in Bangladesh and abroad, from two delivery centres in Dhaka and Chattogram."
+        intro="Servicechai is a customer experience management company. We run customer care, agentic AI and back-office operations for brands in Bangladesh and abroad, from two delivery centres in Dhaka and Chattogram."
         stats={STATS}
       />
 
@@ -140,22 +244,46 @@ export default function AboutPage() {
             <SectionHead eyebrow="Our story" title="Built by operators" single />
             <div className="stack">
               <p className="lede">
-                <Todo>Founded in 2018 — confirm</Todo>{" "}
-                <Todo>One or two sentences on how the company began</Todo>
+                Founded in 2018, Servicechai now has 500+ people operating from
+                30,000+ sq ft of delivery centres in Dhaka and Chattogram. We
+                serve telecom operators, financial institutions, MFS providers,
+                NGOs, technology platforms, agri-tech, ed-tech and more. Our
+                leadership team has built and run large contact centres in
+                Bangladesh and abroad.
               </p>
               <p className="lede">
-                Today 500+ people run programmes for telecom operators, financial
-                institutions and technology platforms, led by a team that has built
-                and run large contact centres in Bangladesh and abroad.
-              </p>
-              <p className="lede">
-                <strong style={{ color: "var(--ink-strong)" }}>Where brands lead, we power.</strong>{" "}
+                <strong style={{ color: "var(--ink-strong)" }}>
+                  Where brands lead, we power.
+                </strong>{" "}
                 We work behind the brands our clients built and protect the
-                experience their customers expect.
+                experience their customers expect by upholding our values of:
               </p>
-              <p>
-                <Todo>Add three or four company values if you want them on the page</Todo>
-              </p>
+
+              <ul
+                className="stack mt-6"
+                style={{ gap: "20px", listStyle: "none", padding: 0 }}
+              >
+                {COMPANY_VALUES.map((val) => (
+                  <li key={val.title} className="flex items-start gap-4">
+                    <div className="icon-tile shrink-0" aria-hidden="true">
+                      {val.icon}
+                    </div>
+                    <div>
+                      <h3
+                        className="h3"
+                        style={{
+                          fontSize: "20px",
+                          marginBottom: "4px",
+                          color: "var(--ink-strong)",
+                        }}
+                      >
+                        {val.title}
+                      </h3>
+                      <p style={{ margin: 0 }}>{val.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -186,7 +314,10 @@ export default function AboutPage() {
             ))}
           </div>
 
-          <h3 className="h3 mt-40" style={{ fontSize: "20px", marginBottom: "20px" }}>
+          <h3
+            className="h3 mt-40"
+            style={{ fontSize: "20px", marginBottom: "20px" }}
+          >
             Delivery leadership
           </h3>
           <div className="grid grid-4">
@@ -201,13 +332,6 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
-
-          <p className="mt-24">
-            <Todo>
-              Add headshots and confirm titles. Add board members if you want to show
-              board-level governance
-            </Todo>
-          </p>
         </div>
       </section>
 
@@ -258,7 +382,10 @@ export default function AboutPage() {
       </section>
 
       {/* Delivery Centres Section */}
-      <section id="delivery-centres" className="section section-ground scroll-mt-[135px]">
+      <section
+        id="delivery-centres"
+        className="section section-ground scroll-mt-[135px]"
+      >
         <div className="container">
           <SectionHead
             eyebrow="Delivery centres"
@@ -266,7 +393,7 @@ export default function AboutPage() {
             lede="30,000 sq ft of delivery space across two geo-redundant centres. Either site can carry the other’s volume, and fitted-out seats are held ready so new programmes launch without a build-out."
           />
 
-          <div className="grid grid-3">
+          <div className="grid grid-2">
             <article className="centre-card">
               <div className="photo-ph">
                 Photo: Dhaka delivery floor
@@ -296,48 +423,65 @@ export default function AboutPage() {
                 </address>
               </div>
             </article>
-
-            <div className="card" style={{ justifyContent: "space-between" }}>
-              <div className="stack" style={{ gap: "12px" }}>
-                <h3>Registered office</h3>
-                <address className="address">
-                  <Icon name="pin" size={18} strokeWidth={2} />
-                  <span>TA-131, Wakil Tower, Gulshan-Badda Link Road, Gulshan, Dhaka</span>
-                </address>
-                <p>
-                  <Todo>Seat count for each centre</Todo>
-                </p>
-              </div>
-              <div>
-                <Button href="/contact/site-visit" variant="mint" size="sm" arrow>
-                  Book a site visit
-                </Button>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
       {/* Sustainability Section */}
-      <section id="sustainability" className="section section-white scroll-mt-[135px]">
+      <section
+        id="sustainability"
+        className="section section-white scroll-mt-[135px]"
+      >
         <div className="container">
           <div className="split" style={{ alignItems: "start" }}>
-            <SectionHead eyebrow="Sustainability" title="Growing responsibly" single />
+            <SectionHead
+              eyebrow="Sustainability"
+              title="Growing responsibly"
+              single
+            />
             <div className="stack">
               <p className="lede">
-                Servicechai is SBTi approved.{" "}
-                <Todo>
-                  Confirm the exact status to quote: a commitment to set targets, or
-                  targets validated by the Science Based Targets initiative, and the
-                  target year
-                </Todo>
+                <strong
+                  style={{
+                    color: "var(--ink-strong)",
+                    display: "block",
+                    marginBottom: "4px",
+                  }}
+                >
+                  Committed to science-based climate action
+                </strong>
+                Servicechai has set a greenhouse gas reduction target approved by
+                the Science Based Targets initiative (SBTi). That makes us one of
+                the few customer experience companies in Bangladesh with a
+                validated science-based target.
               </p>
               <p className="lede">
-                <Todo>
-                  Add any people commitments you want to state, such as first jobs for
-                  graduates or women in the workforce, with numbers
-                </Todo>
+                <strong
+                  style={{
+                    color: "var(--ink-strong)",
+                    display: "block",
+                    marginBottom: "4px",
+                  }}
+                >
+                  Our commitment
+                </strong>
+                Servicechai commits to reduce absolute Scope 1 and Scope 2 GHG
+                emissions 45% by 2030.
               </p>
+              <p className="lede">
+                <strong
+                  style={{
+                    color: "var(--ink-strong)",
+                    display: "block",
+                    marginBottom: "4px",
+                  }}
+                >
+                  Why it matters to our clients
+                </strong>
+                When you outsource to Servicechai, your CX operations run on a
+                partner with a credible, verified decarbonisation plan.
+              </p>
+
             </div>
           </div>
         </div>

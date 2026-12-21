@@ -32,7 +32,7 @@ export function BangladeshAdvantage() {
               Same service standard. <span className="soft">Lower cost. Teams that stay.</span>
             </h2>
             <p className="lede">
-              APAC’s established hubs with rising wages and attrition of around 30% a year eat into the savings they were chosen for. Bangladesh is the region’s next move: ~990,000 university graduates were looking for work in 2024, and our people stay long enough to master your product.
+              APAC’s established hubs with rising wages and attrition of around 30% a year eat into the savings they were chosen for. Bangladesh is the region’s next move: ~990,000 university graduates were looking for work in 2025, and our people stay long enough to master your product.
             </p>
             <div className="cost-duo">
 

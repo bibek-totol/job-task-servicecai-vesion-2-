@@ -241,7 +241,7 @@ export { FollowTheSun } from "./FollowTheSun";
 
 /* ---------- Leaderboard Component (Attrition) ---------- */
 export const LEADERBOARD_DATA = [
-  { rank: "01", name: "Servicechai", sub: "Bangladesh", value: "~10%", width: 22, ours: true },
+  { rank: "01", name: "Servicechai", sub: "Bangladesh", value: "~15%", width: 22, ours: true },
   { rank: "02", name: "Regional benchmark", sub: "Regional BPM industry", value: "25-30%", width: 69, ours: false },
   { rank: "03", name: "Global benchmark", sub: "Contact centres worldwide", value: "30–45%", width: 100, ours: false },
 ];
@@ -274,14 +274,14 @@ export function Leaderboard({ showCopy = true }: { showCopy?: boolean }) {
       {showCopy && (
         <p className="chart-copy">
           Every point of attrition is re-hiring, re-training and lost quality. At
-          around 10%, your agents stay long enough to master complex,
+          around 15%, your agents stay long enough to master complex,
           policy-heavy queues.
         </p>
       )}
       <figcaption>
         Sources: Servicechai operating data; Contact Center Association of the
         Philippines (voluntary attrition, 2022); Nasscom–Deloitte BPM Survey
-        2024 (historical range); Insignia Resources (global contact-centre
+        2025 (historical range); Insignia Resources (global contact-centre
         turnover, 2025).
       </figcaption>
     </figure>

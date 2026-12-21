@@ -17,7 +17,7 @@ const insuranceConfig: IndustryConfig = {
   audience: 'insurers',
   run: [
     'Policy enquiries and servicing',
-    'Claims intake and status updates',
+    'Claims intake, status updates and settlements',
     'Renewal and lapse-prevention outreach',
     'AI-assisted advisory and outbound calling',
     'Document collection',
@@ -25,9 +25,10 @@ const insuranceConfig: IndustryConfig = {
   side: {
     label: 'Proof',
     content: (
-      <Todo>
-        Add one insurance result once the programme has live numbers
-      </Todo>
+      <ul className="list-disc pl-5">
+        <li>Over 10K claims processed per month</li>
+        <li>85% of the claims are processed within 48 hours</li>
+      </ul>
     ),
   },
   primaryAction: {

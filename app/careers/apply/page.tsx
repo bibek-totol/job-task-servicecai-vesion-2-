@@ -82,10 +82,6 @@ const FIELDS: FormFieldDef[] = [
 
 const GOOD_TO_KNOW = [
   "We never charge a fee at any stage of hiring",
-  "You’ll take an English and aptitude assessment",
-  <span key="training">
-    Training is paid and happens before your first live contact <Todo>confirm</Todo>
-  </span>,
   "We run 24×7 shifts",
 ];
 
@@ -102,8 +98,7 @@ export default function ApplyPage() {
         title="Apply to Servicechai"
         intro={
           <>
-            It takes about five minutes. We review every application and reply within{" "}
-            <Todo>X working days</Todo>.
+            It takes about five minutes. We review every application.
           </>
         }
       />

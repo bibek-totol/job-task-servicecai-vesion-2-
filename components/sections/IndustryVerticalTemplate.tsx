@@ -80,7 +80,7 @@ export function IndustryVerticalTemplate({ config }: { config: IndustryConfig })
                 <CheckList
                   items={[
                     '24×7×365 cover',
-                    '~10% agent attrition',
+                    '~15% agent attrition',
                     'COPC-compliant quality',
                   ]}
                 />

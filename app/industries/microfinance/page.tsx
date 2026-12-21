@@ -13,10 +13,11 @@ const microfinanceConfig: IndustryConfig = {
   name: 'Microfinance',
   h1: 'Support for borrowers and the field teams who serve them',
   intro:
-    'Microfinance runs on trust and on-time repayments. We support borrowers and members by phone, chase documents and reminders, and back up your field officers.',
+    'Microfinance runs on trust and on-time repayments. We support borrowers and members, retain savings deposit holders, chase documents and reminders, and back up your field officers.',
   audience: 'microfinance institutions',
   run: [
     'Borrower and member helplines',
+    'Retention',
     'KYC and document verification',
     'Repayment reminders and collections support',
     'Branch and field-officer support',
@@ -25,9 +26,11 @@ const microfinanceConfig: IndustryConfig = {
   side: {
     label: 'Proof',
     content: (
-      <Todo>
-        Add one microfinance result: e.g. reminder reach, on-time repayment change or helpline service level
-      </Todo>
+      <ul className="list-disc pl-5 space-y-2.5">
+        <li>~10,000,00+ unique member interactions handled</li>
+        <li>31% of members with maturing savings who answered agreed to re-open them, through our retention calls</li>
+        <li>4.6 / 5 satisfaction scores</li>
+      </ul>
     ),
   },
   primaryAction: {

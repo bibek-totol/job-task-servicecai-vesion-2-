@@ -16,7 +16,7 @@ const ARTICLES = [
   },
   {
     title: "Attrition is the hidden cost of offshore CX",
-    desc: "How turnover drives cost and quality, and what ~10% changes.",
+    desc: "How turnover drives cost and quality, and what ~15% changes.",
   },
   {
     title: "What is a global capability centre — and should you build one in Bangladesh?",

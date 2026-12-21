@@ -5,7 +5,6 @@ import {
   SectionHead,
   CheckList,
   Button,
-  Todo,
   CtaBand,
   QuickJumpNav,
 } from "@/components/ui";
@@ -172,12 +171,24 @@ export default function IndustriesPage() {
                 Fitted-out seats across Dhaka and Chattogram allow rapid ramp-up
                 for national SIM registration drives and seasonal promos.
               </p>
-              <p>
-                <Todo>
-                  Suggested: “Ramped a 600+ seat telecom programme in X weeks.”
-                  Confirm figure.
-                </Todo>
-              </p>
+              <ul className="proof-stats-grid">
+                <li>
+                  <span className="proof-stat-value">4 hrs → 3 min</span>
+                  <span className="proof-stat-label">
+                    public response time on social media
+                  </span>
+                </li>
+                <li>
+                  <span className="proof-stat-value">61% → 95%</span>
+                  <span className="proof-stat-label">
+                    accuracy of escalations
+                  </span>
+                </li>
+                <li>
+                  <span className="proof-stat-value">99.7%</span>
+                  <span className="proof-stat-label">service level</span>
+                </li>
+              </ul>
               <div className="btn-row" style={{ marginTop: "auto" }}>
                 <Button href="/industries/telecom" variant="mint" size="sm" arrow>
                   Explore telecom vertical
@@ -256,7 +267,7 @@ export default function IndustriesPage() {
               <CheckList
                 items={[
                   "Policy enquiries and servicing",
-                  "Claims intake and status updates",
+                  "Claims intake, status updates and settlements",
                   "Renewal and lapse-prevention outreach",
                   "AI-assisted advisory and outbound calling",
                   "Document collection and policy verification",
@@ -291,7 +302,7 @@ export default function IndustriesPage() {
           <SectionHead
             eyebrow="Microfinance"
             title="Support for borrowers and the field teams who serve them"
-            lede="Microfinance runs on trust and on-time repayments. We support borrowers and members by phone, chase documents and reminders, and back up your field officers."
+            lede="Microfinance runs on trust and on-time repayments. We support borrowers and members, retain savings deposit holders, chase documents and reminders, and back up your field officers."
           />
 
           <div className="split mt-32" style={{ alignItems: "start" }}>
@@ -302,6 +313,7 @@ export default function IndustriesPage() {
               <CheckList
                 items={[
                   "Borrower and member helplines",
+                  "Retention",
                   "KYC and document verification",
                   "Repayment reminders and collections support",
                   "Branch and field-officer support",

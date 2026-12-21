@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Project: Servicechai Website (Reference Handover Assets → Next.js 16)
 
-Servicechai BD Limited is a Bangladesh-based customer experience (CX) management, BPM, and Global Capability Centre (GCC) company.
+Servicechai  is a Bangladesh-based customer experience (CX) management, BPM, and Global Capability Centre (GCC) company.
 
 This repository (`job-task-service-cai`) is the official project to build a modern, high-performance, responsive Next.js 16 web application for Servicechai.
 
@@ -196,7 +196,7 @@ Brand styles originate from the logo and `styles.css`. Configure them in `app/gl
 
 ### 5.2 Interactive & Content Components
 - **`HubGraphic.tsx`:** Omnichannel circular hub diagram in the Home Hero. Displays central logo mark, concentric rings, and 7 channel chips (Voice, Chat, Email, Social, Back office, Messaging, Agentic AI).
-- **`AttritionChart.tsx`:** Interactive/accessible bar chart comparing Servicechai (~10%) against Philippines (31%), India (25–30%), and Global Benchmark (30–45%), citing CCAP, Nasscom-Deloitte, and Insignia Resources.
+- **`AttritionChart.tsx`:** Interactive/accessible bar chart comparing Servicechai (~15%) against Philippines (31%), India (25–30%), and Global Benchmark (30–45%), citing CCAP, Nasscom-Deloitte, and Insignia Resources.
 - **`AiTranscript.tsx`:** Sample conversation card demonstrating humanized AI agent handling a duplicate billing intent and warm hand-off to a human specialist.
 - **`LeadershipGrid.tsx`:** Executive committee (4 members) and Delivery leadership (4 members) with avatar initials, roles, and experience summaries.
 - **`FaqAccordion.tsx`:** Accessible `<details>` / `<summary>` accordions with smooth open/close indicators.

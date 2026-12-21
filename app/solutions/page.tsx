@@ -225,7 +225,7 @@ Your customers switch channels, your service shouldn’t. One team runs voice, c
               <h3>Explore Omnichannel CX</h3>
               <p>
                 Learn how our Dhaka and Chattogram delivery centres run 24×7×365
-                with ~10% attrition and COPC-compliant standards.
+                with ~15% attrition and COPC-compliant standards.
               </p>
               <div className="btn-row" style={{ marginTop: "auto" }}>
                 <Button href="/solutions/omnichannel-cx" variant="mint" size="sm" arrow>

@@ -6,7 +6,7 @@ import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 export const metadata: Metadata = {
   title: "Cost Comparison: Bangladesh vs India & the Philippines | Servicechai",
   description:
-    "See how a Servicechai team compares with India and the Philippines on fully loaded cost per FTE, and where the saving comes from.",
+    "See how a Servicechai team compares with traditional offshore destinations on fully loaded cost per FTE, and where the saving comes from.",
 };
 
 const FIELDS: FormFieldDef[] = [
@@ -24,7 +24,7 @@ const FIELDS: FormFieldDef[] = [
 ];
 
 const INSIDE_THE_COMPARISON = [
-  "About 25% below India, 28–30% below the Philippines",
+  "About 25-30% below traditional offshore destinations",
   "What “fully loaded” includes",
   "Where the saving comes from",
   "Attrition and its hidden cost",
@@ -41,7 +41,7 @@ export default function CostComparisonPage() {
         ]}
         eyebrow="Cost comparison"
         title="Get the cost comparison"
-        intro="See how a Servicechai team compares with India and the Philippines on fully loaded cost per FTE, and where the saving comes from."
+        intro="See how a Servicechai team compares with traditional offshore destinations on fully loaded cost per FTE, and where the saving comes from."
       />
 
       <section className="section section-ground">

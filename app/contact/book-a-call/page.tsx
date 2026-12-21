@@ -63,9 +63,9 @@ export default function BookCallPage() {
         eyebrow="Book a call"
         title="Book a 30-minute discovery call"
         intro={
-          <>
-            We’ll cover your volumes, channels, systems and pain points, and suggest where a pilot could start. You’ll speak with{" "}
-            <Todo>a member of our leadership team — confirm</Todo>.
+          <> You’ll speak with
+            We’ll cover your volumes, channels, systems and pain points, and suggest where a pilot could start.{" "}
+
           </>
         }
       />

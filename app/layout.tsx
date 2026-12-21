@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     default: "Servicechai | CX Management, BPM & GCC from Bangladesh",
   },
   description:
-    "Omnichannel customer care, agentic AI and back-office operations from Bangladesh. COPC-compliant quality, ~10% attrition and up to 30% lower cost.",
+    "Omnichannel customer care, agentic AI and back-office operations from Bangladesh. COPC-compliant quality, ~15% attrition and up to 30% lower cost.",
   icons: {
     icon: "/assets/img/favicon-32.png",
     apple: "/assets/img/apple-touch-icon.png",

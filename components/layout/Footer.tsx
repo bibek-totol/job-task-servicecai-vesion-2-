@@ -116,7 +116,7 @@ export function Footer() {
 
         {/* Footer Bottom */}
         <div className="footer-bottom">
-          <p>© 2026 Servicechai BD Limited. All rights reserved.</p>
+          <p>© 2026 Servicechai. All rights reserved.</p>
           <ul>
             <li>
               <Link href="/privacy-policy">Privacy policy</Link>

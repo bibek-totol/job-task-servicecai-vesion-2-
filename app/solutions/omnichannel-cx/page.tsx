@@ -145,9 +145,7 @@ export default function OmnichannelCxPage() {
           <Button key="call" href="/contact/book-a-call" variant="mint" arrow>
             Book a discovery call
           </Button>,
-          <Button key="rfp" href="/contact/request-a-proposal" variant="ghost">
-            Request a proposal
-          </Button>,
+
         ]}
       />
     </>

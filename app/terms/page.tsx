@@ -16,7 +16,7 @@ export default function TermsPage() {
           { label: "Terms of use" },
         ]}
         title="Terms of use"
-        intro="Servicechai BD Limited"
+        intro="Servicechai"
       />
 
       <section className="section section-white">

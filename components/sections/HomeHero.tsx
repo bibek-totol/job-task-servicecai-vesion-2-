@@ -6,9 +6,9 @@ export function HomeHero() {
     <section className="home-hero mb-20">
       <div className="container">
         <div className="hero-copy">
-          <div className="self-center inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#374556] text-[13px] font-display font-medium text-[#9FE8D6]">
-            <span className="w-2 h-2 rounded-full bg-mint shadow-[0_0_8px_2px_rgba(16,185,129,0.6)]" />
-            <span className="hero-lede">CX management · BPM · GCC — from Bangladesh to the World</span>
+          <div className="self-center inline-flex max-w-full items-center gap-2.5 px-4 py-2 rounded-full bg-[#374556] text-[13px] sm:text-[15px] font-display font-medium text-[#9FE8D6]">
+            <span className="w-2 h-2 shrink-0 rounded-full bg-mint shadow-[0_0_8px_2px_rgba(16,185,129,0.6)]" />
+            <span className="leading-snug">CX management · BPM · GCC — from Bangladesh to the World</span>
           </div>
           <h1>
             Where brands lead, <span className="grad-text">we power.</span>

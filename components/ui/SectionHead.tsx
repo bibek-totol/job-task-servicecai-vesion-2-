@@ -59,11 +59,11 @@ export function SectionHead({
 
   return (
     <div id={id} className={`${layoutClass} ${className}`.trim()}>
-      <div className="title -mb-12">
+      <div className="title">
         {eyebrow && <p className={eyebrowClass}>{eyebrow}</p>}
-        <h2 className="" id={h2Id}>{title}</h2>
+        <h2 id={h2Id}>{title}</h2>
       </div>
-      {lede && <p className="lede mb-10">{lede}</p>}
+      {lede && <p className="lede">{lede}</p>}
     </div>
   );
 }

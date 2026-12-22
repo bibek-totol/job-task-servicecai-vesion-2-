@@ -733,8 +733,8 @@ section[id] {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: 200%;
-
+  width: 100%;
+  min-width: 0;
 }
 
 .section-head h2 {
@@ -761,6 +761,17 @@ section[id] {
   justify-content: space-between;
   align-items: flex-end;
   gap: 32px;
+}
+
+.section-head.row .title {
+  width: auto;
+  flex: 1 1 auto;
+}
+
+.section-head.row > a,
+.section-head.row > .link-arrow {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .grid {
@@ -3211,7 +3222,14 @@ fieldset.field {
 
 .hp {
   position: absolute;
-  left: -9999px;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .form-actions {
@@ -3577,6 +3595,17 @@ fieldset.field {
 @media (max-width: 400px) {
   .card.person {
     flex: 0 1 100%;
+  }
+
+  .cost-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+    padding: 12px 18px;
   }
 }
 
@@ -4270,6 +4299,10 @@ fieldset.field {
   .home-hero .btn-row .btn,
   .page-hero .btn-row .btn {
     width: 100%;
+  }
+
+  .btn {
+    max-width: 100%;
   }
 
   .page-hero {

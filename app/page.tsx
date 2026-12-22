@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import React from "react";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 import { HomeHero } from "@/components/sections/HomeHero";
 import { Stats } from "@/components/sections/Stats";
 import { SolutionsSection } from "@/components/sections/SolutionsSection";

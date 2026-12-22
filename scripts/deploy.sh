@@ -49,6 +49,22 @@ EOF
   mv -f "${APP_DIR}/.deploy/caddy/upstream.caddy.tmp" "${APP_DIR}/.deploy/caddy/upstream.caddy"
 }
 
+write_www_redirect() {
+  local domain="$1"
+  local dir="${APP_DIR}/.deploy/caddy/redirects"
+  mkdir -p "$dir"
+  if [[ "$domain" != ":80" && "$domain" != www.* && "$domain" != *:* && "$domain" != *"://"* && "$domain" == *.* && ! "$domain" =~ ^[0-9.]+$ ]]; then
+    cat > "${dir}/www.caddy.tmp" <<EOF
+www.${domain} {
+	redir https://${domain}{uri} permanent
+}
+EOF
+    mv -f "${dir}/www.caddy.tmp" "${dir}/www.caddy"
+  else
+    rm -f "${dir}/www.caddy"
+  fi
+}
+
 wait_healthy() {
   local container="$1" timeout="${2:-90}" elapsed=0 status=""
   while (( elapsed < timeout )); do
@@ -201,6 +217,7 @@ docker build \
   .
 
 write_upstream "blue"
+write_www_redirect "$DOMAIN_VAL"
 printf 'blue\n' > .deploy/active-slot
 cat > .deploy/slots.env <<EOF
 BLUE_TAG=${IMAGE_TAG}

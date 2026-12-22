@@ -48,7 +48,7 @@ git push origin main
    - **Type:** `A` · **Name:** `@` · **IPv4:** `191.215.59.33`
    - **Proxy:** Start on **DNS only (Grey cloud)** just for first-time SSL issuance.
    - If an old `AAAA` or `CNAME` record exists for `@`, remove it so traffic doesn't split.
-   - *(Optional)* Add `www` as `CNAME` → `your-domain.com` if needed.
+   - *(Optional)* Add `www` as `CNAME` → `your-domain.com` (Caddy automatically issues HTTPS for `www` and `301`-redirects it to your root domain).
 3. **Never delete email / Microsoft 365 records:** Leave all `MX`, `TXT` (SPF, DMARC, verification), `autodiscover`, `selector1._domainkey`, `selector2._domainkey`, `sip`, and `lyncdiscover` records untouched.
 4. **SSL/TLS settings:**
    - **SSL/TLS → Overview:** **Full (strict)** *(never "Flexible" — it causes redirect loops)*.

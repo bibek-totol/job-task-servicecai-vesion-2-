@@ -21,3 +21,6 @@
 		format console
 	}
 }
+
+# Optional www -> apex 301 redirect managed by scripts/deploy.sh and scripts/update.sh
+import /etc/caddy/dynamic/redirects/*.caddy

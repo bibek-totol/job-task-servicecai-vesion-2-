@@ -57,6 +57,22 @@ EOF
   mv -f "${APP_DIR}/.deploy/caddy/upstream.caddy.tmp" "${APP_DIR}/.deploy/caddy/upstream.caddy"
 }
 
+write_www_redirect() {
+  local domain="$1"
+  local dir="${APP_DIR}/.deploy/caddy/redirects"
+  mkdir -p "$dir"
+  if [[ "$domain" != ":80" && "$domain" != www.* && "$domain" != *:* && "$domain" != *"://"* && "$domain" == *.* && ! "$domain" =~ ^[0-9.]+$ ]]; then
+    cat > "${dir}/www.caddy.tmp" <<EOF
+www.${domain} {
+	redir https://${domain}{uri} permanent
+}
+EOF
+    mv -f "${dir}/www.caddy.tmp" "${dir}/www.caddy"
+  else
+    rm -f "${dir}/www.caddy"
+  fi
+}
+
 wait_healthy() {
   local container="$1" timeout="$2" elapsed=0 status=""
   while (( elapsed < timeout )); do
@@ -143,6 +159,7 @@ sleep 1
 
 log "Switching traffic: app-${ACTIVE_SLOT} -> app-${TARGET_SLOT}..."
 write_upstream "$TARGET_SLOT"
+write_www_redirect "$DOMAIN_VAL"
 
 if ! docker compose exec -T caddy caddy validate --config /etc/caddy/Caddyfile >/dev/null 2>&1; then
   write_upstream "$ACTIVE_SLOT"

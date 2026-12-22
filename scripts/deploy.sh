@@ -166,7 +166,6 @@ if [[ ! -f ".env.production" ]]; then
     else
       cat > .env.production <<EOF
 DOMAIN=":80"
-SITE_PASSWORD=""
 SITE_PASSWORD_SECRET="${ENV_SECRET}"
 TEAMS_WEBHOOK_HR=""
 TEAMS_WEBHOOK_Business=""
@@ -185,17 +184,10 @@ chmod 600 .env.production
 DOMAIN_VAL="$(read_env .env.production DOMAIN)"
 DOMAIN_VAL="${DOMAIN_VAL:-:80}"
 FORM_ENDPOINT_VAL="$(read_env .env.production NEXT_PUBLIC_FORM_ENDPOINT)"
-SITE_PASSWORD_VAL="$(read_env .env.production SITE_PASSWORD)"
 SITE_SECRET_VAL="$(read_env .env.production SITE_PASSWORD_SECRET)"
 TEAMS_HR_VAL="$(read_env .env.production TEAMS_WEBHOOK_HR)"
 TEAMS_BIZ_VAL="$(read_env .env.production TEAMS_WEBHOOK_Business)"
 
-if [[ -z "$SITE_PASSWORD_VAL" ]]; then
-  die "SITE_PASSWORD is empty in ${APP_DIR}/.env.production. Set it and re-run: cd ${APP_DIR} && bash scripts/deploy.sh"
-fi
-if [[ "$SITE_PASSWORD_VAL" == "YourStrongPassword2026!" ]]; then
-  warn "SITE_PASSWORD is still set to the example placeholder in .env.production — change it for security."
-fi
 if [[ -z "$SITE_SECRET_VAL" || "$SITE_SECRET_VAL" == "change-this-to-a-secure-random-32-character-secret-key-in-production" ]]; then
   die "SITE_PASSWORD_SECRET is missing or still the example placeholder in ${APP_DIR}/.env.production. Generate one with: openssl rand -base64 32"
 fi
@@ -239,7 +231,7 @@ ok "Deployment complete!"
 echo "  Active slot : blue (servicechai-web:${IMAGE_TAG})"
 if [[ "$DOMAIN_VAL" == ":80" ]]; then
   echo "  URL         : http://$(curl -4fsS --max-time 3 https://ifconfig.me 2>/dev/null || hostname -I | awk '{print $1}')"
-  warn "Set DOMAIN in ${APP_DIR}/.env.production for HTTPS (required for login cookies)."
+  warn "Set DOMAIN in ${APP_DIR}/.env.production for HTTPS."
 else
   echo "  URL         : https://${DOMAIN_VAL}"
 fi

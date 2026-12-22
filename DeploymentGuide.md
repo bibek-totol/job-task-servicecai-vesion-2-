@@ -75,7 +75,6 @@ ssh root@191.215.59.33
 
    ```env
    DOMAIN="your-domain.com"
-   SITE_PASSWORD="YourStrongPassword"
    SITE_PASSWORD_SECRET="paste-output-of-openssl-rand-base64-32"
    TEAMS_WEBHOOK_HR="https://..."
    TEAMS_WEBHOOK_Business="https://..."
@@ -114,7 +113,7 @@ ssh root@191.215.59.33
 1. Confirm `https://your-domain.com` loads with HTTPS lock icon, then switch your `@` DNS record in Cloudflare from **Grey cloud** → **Orange cloud (Proxied)**.
 2. Verify everything works end-to-end:
    - `https://your-domain.com/api/health` returns `{"status":"ok",...}`
-   - Log in with `SITE_PASSWORD`
+   - `https://your-domain.com/` loads the homepage directly (no login gate)
    - `/about` displays all 8 team photos from `public/assets/img/team/`
    - Submit a test PDF (≤ 2.5 MB) on `/careers/apply` → card appears in HR Teams channel → **`Open CV (PDF)`** opens the PDF
    - Submit a test form (and optional PDF ≤ 5 MB) on `/contact/request-a-proposal` → card appears in Business Teams channel → **`Open RFP (PDF)`** opens the PDF
@@ -175,5 +174,5 @@ docker exec "servicechai-app-${SLOT}" ls -la /app/data/queue/failed/
 
 ## Public Repository Security Checklist
 - Never commit `.env.local`, `.env.production`, webhook URLs, or passwords.
-- Rotate `SITE_PASSWORD_SECRET` only if compromised (rotating invalidates active login cookies and previously issued signed CV/RFP links).
+- Rotate `SITE_PASSWORD_SECRET` only if compromised (rotating invalidates previously issued signed CV/RFP links).
 - Because your repo is **public**, consider replacing your raw server IP and hostname in [`AGENTS.md`](AGENTS.md) with placeholders if you prefer not to publish them.

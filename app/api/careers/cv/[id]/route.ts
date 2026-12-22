@@ -1,11 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { verifySessionToken } from "@/lib/auth";
 import {
   isValidApplicationId,
   readCvFile,
   verifyCvToken,
 } from "@/lib/cv-storage";
-import { SESSION_COOKIE_NAME } from "@/proxy";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,7 +17,7 @@ export async function GET(
     return NextResponse.json({ error: "Invalid CV reference ID." }, { status: 400 });
   }
 
-  // Authorize via signed expiring URL token (for Teams clicks) OR active site login session
+  // Authorize via signed expiring URL token (used by Teams links)
   const { searchParams } = request.nextUrl;
   const hasValidToken = verifyCvToken(
     id,
@@ -27,14 +25,7 @@ export async function GET(
     searchParams.get("token")
   );
 
-  let hasValidSession = false;
   if (!hasValidToken) {
-    const secret = process.env.SITE_PASSWORD_SECRET?.trim() || "";
-    const cookie = request.cookies.get(SESSION_COOKIE_NAME)?.value;
-    hasValidSession = await verifySessionToken(cookie, secret);
-  }
-
-  if (!hasValidToken && !hasValidSession) {
     return NextResponse.json(
       { error: "Unauthorized or expired CV link." },
       { status: 403 }

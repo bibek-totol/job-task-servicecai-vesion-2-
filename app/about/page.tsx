@@ -312,7 +312,7 @@ export default function AboutPage() {
                 </div>
                 <h3>{l.name}</h3>
                 <p className="role">{l.role}</p>
-                {/* <p className="bio">{l.bio}</p> */}
+                <p className="bio">{l.bio}</p>
               </article>
             ))}
           </div>

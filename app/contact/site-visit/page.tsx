@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const FIELDS: FormFieldDef[] = [
-  { label: "Name", name: "name", type: "text", required: true, autocomplete: "name" },
+  { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },
   { label: "Work email", name: "email", type: "email", required: true, autocomplete: "email" },
   { label: "Company", name: "company", type: "text", required: true, autocomplete: "organization" },
   {
@@ -37,6 +37,9 @@ const FIELDS: FormFieldDef[] = [
     label: "Number of visitors",
     name: "visitors",
     type: "text",
+    integer: true,
+    min: 1,
+    max: 20,
     placeholder: "1–20",
   },
   {
@@ -75,6 +78,7 @@ export default function SiteVisitPage() {
           <div className="form-layout">
             <FormBlock
               formName="site-visit"
+              endpoint="/api/business/submit"
               fields={FIELDS}
               submitLabel="Request a visit"
               successTitle="Thanks — we’ll confirm your visit"

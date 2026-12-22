@@ -1,26 +1,28 @@
 # Servicechai Deployment Guide
 
-Simple setup and deployment guide for running Servicechai with Docker and zero-downtime updates on your Ubuntu 24.04 VPS (`2 vCPU`, `7.8 GiB RAM`, `96G` disk — see [`AGENTS.md`](AGENTS.md)).
+Simple setup and deployment guide for running Servicechai with Docker, Cloudflare, Microsoft Teams form workflows, persistent 30-day PDF storage, and zero-downtime updates on your Ubuntu 24.04 VPS (`2 vCPU`, `7.8 GiB RAM`, `96G` disk — see [`AGENTS.md`](AGENTS.md)).
 
 ---
 
-## How It Works (Simple Overview)
+## How It Works
 
 ```text
-Internet (80 / 443)
-        │
-     [Caddy]  ← Automatic HTTPS + Compression
-        │
-   ┌────┴────┐
-[blue]    [green]   ← Only one runs normally; updates boot the other
+Visitor → Cloudflare Proxy (Full strict SSL) → Caddy (80 / 443, max 10 MB body)
+                                                    │
+                                             ┌──────┴──────┐
+                                         [app-blue]   [app-green]   (blue ↔ green swaps)
+                                             └──────┬──────┘
+                                   Shared Docker Volumes (persist across updates):
+                                   • cv_uploads   (/app/data/cvs, 30-day auto-delete)
+                                   • rfp_uploads  (/app/data/rfps, 30-day auto-delete)
+                                   • teams_queue  (/app/data/queue, crash-safe retries)
 ```
 
-- **Docker (`Dockerfile`)**: Builds Next.js 16 in `standalone` mode on `node:22-alpine`.
-- **Caddy (`deploy/Caddyfile`)**: Handles ports `80`/`443` and automatic SSL certificates.
-- **`scripts/deploy.sh`**: First-time one-click VPS setup and launch.
-- **`scripts/update.sh`**: Zero-downtime update from your public GitHub repo (`blue ↔ green`).
-- **`scripts/rollback.sh`**: Switches back instantly to the previous version if needed.
-- **`scripts/deploy-remote.ps1`**: Optional one-click launcher from Windows PowerShell.
+- **Docker (`Dockerfile`)**: 3-stage Next.js 16 `standalone` build (`node:22-alpine`), non-root `nextjs` user. Bundles `public/Gravity-Book.otf` and all images under `public/assets/img/team/`.
+- **Caddy (`deploy/Caddyfile`)**: Ports `80`/`443`, automatic Let's Encrypt HTTPS, `zstd`/`gzip` compression, security headers, and `10 MB` request body cap.
+- **Forms + Teams Queue (`lib/teams-queue.ts`)**: All 9 forms validate client + server side, persist each job atomically to `data/queue/<id>.json` before returning `202 Accepted`, recover leftovers on startup (`instrumentation.ts`), retry transient failures automatically, and move permanently failed jobs to `data/queue/failed/`.
+  - **HR form** (`/careers/apply`) → `TEAMS_WEBHOOK_HR` · PDF only, **max 2.5 MB** · 30-day auto-delete + signed `Open CV (PDF)` link.
+  - **Business forms (8 routes)** → `TEAMS_WEBHOOK_Business` (`/contact`, `/contact/book-a-call`, `/contact/request-a-proposal`, `/contact/site-visit`, `/solutions/agentic-ai/demo`, `/investors/enquiry`, `/insights`, `/why-bangladesh/cost-comparison`). On `/contact/request-a-proposal`, optional RFP upload is PDF only, **max 5 MB** · 30-day auto-delete + signed `Open RFP (PDF)` link.
 
 ---
 
@@ -29,120 +31,129 @@ Internet (80 / 443)
 From your local project folder:
 
 ```bash
+git status
 git add .
-git commit -m "chore: add Docker and deployment scripts"
+git commit -m "chore: ready for production deployment"
 git push origin main
 ```
 
+*(Never commit `.env.local`, `.env.production`, or `data/` — all are ignored by `.gitignore` and `.dockerignore`.)*
+
 ---
 
-## Step 2: One-Click First Deploy on the VPS
+## Step 2: Configure DNS & SSL in Cloudflare
 
-### Option A — Run directly on the VPS (Recommended)
+1. **Back up existing DNS first:** Cloudflare → **DNS → Records → Import and Export → Export**.
+2. **Update ONLY website records:**
+   - **Type:** `A` · **Name:** `@` · **IPv4:** `191.215.59.33`
+   - **Proxy:** Start on **DNS only (Grey cloud)** just for first-time SSL issuance.
+   - If an old `AAAA` or `CNAME` record exists for `@`, remove it so traffic doesn't split.
+   - *(Optional)* Add `www` as `CNAME` → `your-domain.com` if needed.
+3. **Never delete email / Microsoft 365 records:** Leave all `MX`, `TXT` (SPF, DMARC, verification), `autodiscover`, `selector1._domainkey`, `selector2._domainkey`, `sip`, and `lyncdiscover` records untouched.
+4. **SSL/TLS settings:**
+   - **SSL/TLS → Overview:** **Full (strict)** *(never "Flexible" — it causes redirect loops)*.
+   - **SSL/TLS → Edge Certificates:** **Always Use HTTPS → ON**.
 
-SSH into your server and run this single command:
+---
+
+## Step 3: One-Click First Deploy on the VPS
+
+SSH into your VPS:
 
 ```bash
 ssh root@191.215.59.33
-curl -fsSL https://raw.githubusercontent.com/bibek-totol/job-task-servicecai-vesion-2-/main/scripts/deploy.sh | bash
 ```
 
-### Option B — Run from your Windows PC
+Run the one-click script (replace with your real domain, password, and Teams webhook URLs):
 
-```powershell
-.\scripts\deploy-remote.ps1 -Action deploy
+```bash
+curl -fsSL https://raw.githubusercontent.com/bibek-totol/job-task-servicecai-vesion-2-/main/scripts/deploy.sh \
+  | DOMAIN="your-domain.com" \
+    SITE_PASSWORD="YourStrongPassword" \
+    TEAMS_WEBHOOK_HR="https://..." \
+    TEAMS_WEBHOOK_Business="https://..." \
+    bash
 ```
 
-### What happens automatically
-1. Installs missing tools (`git`, `curl`, `openssl`, `ufw`, Docker Compose).
-2. Creates a **2 GB swapfile** (your VPS currently has `0 B` swap) so builds never run out of memory.
-3. Turns on the **UFW firewall** (`22`, `80`, `443` only).
+*(Or run `.\scripts\deploy-remote.ps1 -Action deploy` from Windows PowerShell to run interactively.)*
+
+### What `scripts/deploy.sh` does automatically
+1. Checks/installs `git`, `curl`, `openssl`, `ufw`, and Docker Compose v2.
+2. Creates a **2 GB swapfile** (your VPS has `0 B` swap at baseline) for safe Docker builds.
+3. Enables **UFW firewall** allowing only `22/tcp`, `80/tcp`, `443/tcp`, `443/udp`.
 4. Clones your public GitHub repo into `/opt/servicechai`.
-5. Creates `/opt/servicechai/.env.production` (auto-generates `SITE_PASSWORD_SECRET` and a random `SITE_PASSWORD` if run non-interactively).
-6. Builds the Docker image, starts `app-blue`, checks `/api/health`, and starts Caddy.
+5. Creates `/opt/servicechai/.env.production` (`chmod 600`, auto-generates `SITE_PASSWORD_SECRET`).
+6. Builds the Docker image, boots `app-blue` with persistent volumes, checks `/api/health`, and starts **Caddy** to issue your free Let's Encrypt HTTPS certificate.
 
-> **Check your generated password:**
-> ```bash
-> cat /opt/servicechai/.env.production
-> ```
+> **Environment variable tip:** On Linux/Docker, keep **no spaces around `=`** and preserve exact casing (`TEAMS_WEBHOOK_Business`, not `TEAMS_WEBHOOK_BUSINESS`). Edit anytime with `nano /opt/servicechai/.env.production`, then run `bash scripts/update.sh`.
 
 ---
 
-## Step 3: Connect Your Domain (for HTTPS & Login Cookies)
+## Step 4: Turn Cloudflare Proxy ON & Verify
 
-Because production login cookies require HTTPS (`secure: true` in `app/login/actions.ts`), connect your domain right after initial deploy:
+1. Confirm `https://your-domain.com` loads with HTTPS lock icon, then switch your `@` DNS record in Cloudflare from **Grey cloud** → **Orange cloud (Proxied)**.
+2. Verify everything works end-to-end:
+   - `https://your-domain.com/api/health` returns `{"status":"ok",...}`
+   - Log in with `SITE_PASSWORD`
+   - `/about` displays all 8 team photos from `public/assets/img/team/`
+   - Submit a test PDF (≤ 2.5 MB) on `/careers/apply` → card appears in HR Teams channel → **`Open CV (PDF)`** opens the PDF
+   - Submit a test form (and optional PDF ≤ 5 MB) on `/contact/request-a-proposal` → card appears in Business Teams channel → **`Open RFP (PDF)`** opens the PDF
 
-1. Point your domain's DNS **`A` record** to `191.215.59.33`.
-2. Edit `/opt/servicechai/.env.production` on the VPS:
-   ```bash
-   nano /opt/servicechai/.env.production
-   ```
-   Update:
-   ```env
-   DOMAIN="your-domain.com"
-   SITE_PASSWORD="YourStrongPasswordHere"
-   ```
-3. Apply the change with zero downtime:
-   ```bash
-   cd /opt/servicechai && bash scripts/update.sh
-   ```
-
-Caddy will automatically issue and renew a free Let's Encrypt HTTPS certificate.
-
-*(If you change `NEXT_PUBLIC_FORM_ENDPOINT`, running `update.sh` also rebuilds the image with the new value.)*
+*(Note: Keep `SITE_PASSWORD_SECRET` unchanged on updates so existing signed CV/RFP links in Teams stay valid for their full 30-day TTL.)*
 
 ---
 
-## Step 4: Zero-Downtime Updates (Whenever You Update Code)
+## Step 5: Zero-Downtime Updates (Future Code Changes)
 
-1. Push your changes to GitHub:
+1. Push your update to GitHub:
    ```bash
    git add .
    git commit -m "your update message"
    git push origin main
    ```
 2. Run the update script:
+   - **On the VPS:**
+     ```bash
+     cd /opt/servicechai && bash scripts/update.sh
+     ```
+   - **From Windows PowerShell:**
+     ```powershell
+     .\scripts\deploy-remote.ps1 -Action update
+     ```
 
-   **On the VPS:**
-   ```bash
-   cd /opt/servicechai && bash scripts/update.sh
-   ```
-
-   **Or from Windows PowerShell:**
-   ```powershell
-   .\scripts\deploy-remote.ps1 -Action update
-   ```
-
-### Why there is zero downtime
-- The live container keeps serving visitors while the new image builds.
-- The new version starts in the inactive slot (`green` or `blue`) and is checked via `/api/health`.
-- If it fails the health check, the update **stops automatically** and your live site stays untouched.
-- Once healthy, Caddy gracefully switches traffic to the new container, drains the old one for 5 seconds, and stops it to free RAM.
+The live container keeps serving traffic while the standby slot builds, boots, and passes `/api/health`. Caddy switches over gracefully, drains the old slot for 5 seconds, and stops it. Existing CVs, RFPs, and queued jobs stay intact inside the shared Docker volumes.
 
 ---
 
-## Step 5: Rollback & Useful Commands
+## Step 6: Rollback, Monitoring & Troubleshooting
 
-**Instant rollback to the previous version:**
+**Instant rollback to previous version:**
 ```bash
 cd /opt/servicechai && bash scripts/rollback.sh
 ```
 
-**Check status:**
-```bash
-cat /opt/servicechai/.deploy/active-slot
-docker ps --filter "name=servicechai"
+**Check containers, active slot, PDFs & queue counts:**
+```powershell
+.\scripts\deploy-remote.ps1 -Action status
 ```
 
 **View logs:**
 ```bash
-docker logs -f servicechai-caddy
+docker logs --tail 50 servicechai-caddy
 docker logs -f servicechai-app-blue   # or servicechai-app-green
 ```
 
+**Inspect permanently failed Teams jobs (if any):**
+```bash
+SLOT=$(tr -d '[:space:]' < /opt/servicechai/.deploy/active-slot)
+docker exec "servicechai-app-${SLOT}" ls -la /app/data/queue/failed/
+```
+
+**If a form returns `500`:** Check that `TEAMS_WEBHOOK_HR` and `TEAMS_WEBHOOK_Business` are both set (with no spaces around `=`) in `/opt/servicechai/.env.production`, then run `bash scripts/update.sh`.
+
 ---
 
-## Security Reminder (Public Repository)
-
-- Never commit `.env.production`, `.env.local`, or passwords to GitHub (already ignored by `.gitignore` and `.dockerignore`).
-- Since your repository is **public**, consider replacing your server's IP/hostname in `AGENTS.md` with placeholders if you don't want them publicly visible.
+## Public Repository Security Checklist
+- Never commit `.env.local`, `.env.production`, webhook URLs, or passwords.
+- Rotate `SITE_PASSWORD_SECRET` only if compromised (rotating invalidates active login cookies and previously issued signed CV/RFP links).
+- Because your repo is **public**, consider replacing your raw server IP and hostname in [`AGENTS.md`](AGENTS.md) with placeholders if you prefer not to publish them.

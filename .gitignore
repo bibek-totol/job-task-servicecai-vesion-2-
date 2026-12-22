@@ -83,3 +83,6 @@ $RECYCLE.BIN/
 # Runtime deployment state (blue/green active slot & Caddy upstream)
 .deploy/
 
+# Uploaded CV files (stored on server disk / Docker volume with 30-day TTL)
+/data/
+

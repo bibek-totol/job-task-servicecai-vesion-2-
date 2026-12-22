@@ -9,21 +9,26 @@ export interface FormFieldDef {
   label: string;
   name: string;
   type?:
-    | "text"
-    | "email"
-    | "tel"
-    | "textarea"
-    | "select"
-    | "file"
-    | "checkbox"
-    | "checkbox-group"
-    | "radio-group";
+  | "text"
+  | "email"
+  | "tel"
+  | "textarea"
+  | "select"
+  | "file"
+  | "checkbox"
+  | "checkbox-group"
+  | "radio-group";
   required?: boolean;
   placeholder?: string;
   options?: string[];
   hint?: string;
   fullWidth?: boolean;
   accept?: string;
+  maxSizeBytes?: number;
+  minLength?: number;
+  min?: number;
+  max?: number;
+  integer?: boolean;
   autocomplete?: string;
 }
 
@@ -34,7 +39,54 @@ interface FormBlockProps {
   successTitle: string;
   successText: string;
   successExtra?: React.ReactNode;
+  endpoint?: string;
   className?: string;
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_CHARS_REGEX = /^[+\d][\d\s\-()]*$/;
+
+function validateTextValue(field: FormFieldDef, rawValue: string): string | null {
+  const value = rawValue.trim();
+  if (!value) {
+    if (!field.required) return null;
+    if (field.type === "select") {
+      return `Please select an option for “${field.label}”.`;
+    }
+    return `Please enter ${field.label.toLowerCase()}.`;
+  }
+
+  if (field.type === "email") {
+    if (!EMAIL_REGEX.test(value)) {
+      return "Please enter a valid email address (e.g. name@example.com).";
+    }
+  }
+
+  if (field.type === "tel") {
+    const digits = value.replace(/\D/g, "");
+    if (!PHONE_CHARS_REGEX.test(value) || digits.length < 7 || digits.length > 15) {
+      return "Please enter a valid mobile number";
+    }
+  }
+
+  if (field.minLength && value.length < field.minLength) {
+    return `“${field.label}” must be at least ${field.minLength} characters.`;
+  }
+
+  if (field.integer || field.min !== undefined || field.max !== undefined) {
+    const num = Number(value);
+    if (!Number.isFinite(num) || (field.integer && !Number.isInteger(num))) {
+      return `Please enter a valid whole number for “${field.label}”.`;
+    }
+    if (field.min !== undefined && num < field.min) {
+      return `“${field.label}” must be at least ${field.min}.`;
+    }
+    if (field.max !== undefined && num > field.max) {
+      return `“${field.label}” must be ${field.max} or less.`;
+    }
+  }
+
+  return null;
 }
 
 export function FormBlock({
@@ -44,11 +96,52 @@ export function FormBlock({
   successTitle,
   successText,
   successExtra,
+  endpoint,
   className = "",
 }: FormBlockProps) {
   const [isSent, setIsSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [referenceId, setReferenceId] = useState<string | null>(null);
+
+  const setFieldError = (name: string, message: string | null) => {
+    setFieldErrors((prev) => {
+      if (!message) {
+        if (!(name in prev)) return prev;
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      }
+      if (prev[name] === message) return prev;
+      return { ...prev, [name]: message };
+    });
+  };
+
+  const validateFileField = (field: FormFieldDef, file: File): string | null => {
+    const acceptsPdfOnly =
+      field.accept !== undefined &&
+      field.accept
+        .split(",")
+        .map((s) => s.trim().toLowerCase())
+        .every((s) => s === ".pdf" || s === "application/pdf");
+
+    if (acceptsPdfOnly) {
+      const hasPdfExt = file.name.toLowerCase().endsWith(".pdf");
+      const hasValidMime = file.type === "" || file.type === "application/pdf";
+      if (!hasPdfExt || !hasValidMime) {
+        return `Only PDF (.pdf) files are allowed for “${field.label}”.`;
+      }
+    }
+
+    if (field.maxSizeBytes && file.size > field.maxSizeBytes) {
+      const mb = field.maxSizeBytes / (1024 * 1024);
+      const maxMb = Number.isInteger(mb) ? String(mb) : mb.toFixed(1);
+      return `“${field.label}” must be ${maxMb} MB or smaller.`;
+    }
+
+    return null;
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -64,28 +157,100 @@ export function FormBlock({
       return;
     }
 
-    // 2. Checkbox group required validation
+    // 2. Full client-side validation across all fields
+    const nextFieldErrors: Record<string, string> = {};
+    let firstInvalidId: string | null = null;
+    const recordError = (key: string, elementId: string, msg: string) => {
+      nextFieldErrors[key] = msg;
+      if (!firstInvalidId) firstInvalidId = elementId;
+    };
+
     for (const field of fields) {
-      if (field.type === "checkbox-group" && field.required) {
-        const checkedValues = formData.getAll(`${field.name}[]`);
-        if (checkedValues.length === 0) {
-          setError(`Please select at least one option under “${field.label}”.`);
-          return;
+      const elementId = `field-${formName}-${field.name}`;
+
+      if (field.type === "checkbox-group") {
+        if (field.required && formData.getAll(`${field.name}[]`).length === 0) {
+          recordError(
+            field.name,
+            elementId,
+            `Please select at least one option under “${field.label}”.`
+          );
         }
+        continue;
+      }
+
+      if (field.type === "radio-group") {
+        const val = String(formData.get(field.name) ?? "").trim();
+        if (field.required && !val) {
+          recordError(
+            field.name,
+            elementId,
+            `Please select an option for “${field.label}”.`
+          );
+        }
+        continue;
+      }
+
+      if (field.type === "checkbox") {
+        if (field.required && formData.get(field.name) !== "yes") {
+          recordError(
+            field.name,
+            elementId,
+            `Please confirm “${field.label}”.`
+          );
+        }
+        continue;
+      }
+
+      if (field.type === "file") {
+        const entry = formData.get(field.name);
+        if (entry instanceof File && entry.size > 0) {
+          const fileError = validateFileField(field, entry);
+          if (fileError) {
+            recordError(field.name, elementId, fileError);
+          }
+        } else if (field.required) {
+          recordError(
+            field.name,
+            elementId,
+            `Please upload a file for “${field.label}”.`
+          );
+        }
+        continue;
+      }
+
+      const rawVal = String(formData.get(field.name) ?? "");
+      const msg = validateTextValue(field, rawVal);
+      if (msg) {
+        recordError(field.name, elementId, msg);
       }
     }
 
-    // 3. Native validity check
-    if (!form.checkValidity()) {
-      form.reportValidity();
+    // 3. Privacy consent checkbox validation
+    if (formData.get("consent") !== "yes") {
+      recordError(
+        "consent",
+        `consent-${formName}`,
+        "Please accept the privacy policy consent checkbox before submitting."
+      );
+    }
+
+    if (firstInvalidId) {
+      setFieldErrors(nextFieldErrors);
+      setError("Please check the highlighted fields and try again.");
+      const el = document.getElementById(firstInvalidId);
+      el?.focus();
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
+    setFieldErrors({});
+
     setIsSubmitting(true);
 
-    const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+    const targetEndpoint = endpoint || process.env.NEXT_PUBLIC_FORM_ENDPOINT;
 
-    if (!endpoint) {
+    if (!targetEndpoint) {
       console.info(
         `[Servicechai] Demo mode: Form "${formName}" submitted successfully.`
       );
@@ -97,15 +262,29 @@ export function FormBlock({
     }
 
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch(targetEndpoint, {
         method: "POST",
         body: formData,
       });
 
+      const payload = (await res.json().catch(() => null)) as {
+        error?: string;
+        applicationId?: string;
+        referenceId?: string;
+      } | null;
+
       if (!res.ok) {
-        throw new Error("Form submission failed. Please try again later.");
+        setError(
+          payload?.error ||
+          "Form submission failed. Please try again later or email us at info@servicechai.com."
+        );
+        return;
       }
 
+      const refId = payload?.referenceId || payload?.applicationId;
+      if (refId) {
+        setReferenceId(refId);
+      }
       setIsSent(true);
     } catch (err: unknown) {
       console.error(err);
@@ -129,6 +308,11 @@ export function FormBlock({
           </div>
           <h2>{successTitle}</h2>
           <p>{successText}</p>
+          {referenceId && (
+            <p style={{ fontSize: "14px", color: "var(--mint)" }}>
+              Reference ID: <strong>{referenceId}</strong>
+            </p>
+          )}
           {successExtra && <div className="pt-2">{successExtra}</div>}
           <div className="pt-4 border-t border-line w-full flex items-center justify-between mt-4">
             <Link
@@ -139,7 +323,12 @@ export function FormBlock({
             </Link>
             <button
               type="button"
-              onClick={() => setIsSent(false)}
+              onClick={() => {
+                setIsSent(false);
+                setReferenceId(null);
+                setFieldErrors({});
+                setError(null);
+              }}
               className="text-[14px] text-muted hover:text-white transition-colors cursor-pointer"
             >
               Send another response
@@ -218,12 +407,44 @@ export function FormBlock({
                     required={field.required}
                     placeholder={field.placeholder}
                     autoComplete={field.autocomplete}
+                    aria-invalid={fieldErrors[field.name] ? true : undefined}
+                    aria-describedby={
+                      fieldErrors[field.name] ? `${fieldId}-error` : undefined
+                    }
+                    onBlur={(e) => {
+                      if (field.required || field.minLength) {
+                        setFieldError(
+                          field.name,
+                          validateTextValue(field, e.currentTarget.value)
+                        );
+                      }
+                    }}
+                    onChange={(e) => {
+                      if (fieldErrors[field.name]) {
+                        setFieldError(
+                          field.name,
+                          validateTextValue(field, e.currentTarget.value)
+                        );
+                      }
+                    }}
                   />
                 ) : field.type === "select" ? (
                   <select
                     id={fieldId}
                     name={field.name}
                     required={field.required}
+                    aria-invalid={fieldErrors[field.name] ? true : undefined}
+                    aria-describedby={
+                      fieldErrors[field.name] ? `${fieldId}-error` : undefined
+                    }
+                    onChange={(e) => {
+                      if (fieldErrors[field.name]) {
+                        setFieldError(
+                          field.name,
+                          validateTextValue(field, e.currentTarget.value)
+                        );
+                      }
+                    }}
                   >
                     <option value="">Please choose</option>
                     {field.options?.map((opt) => (
@@ -239,22 +460,47 @@ export function FormBlock({
                     type="file"
                     accept={field.accept}
                     required={field.required}
+                    aria-invalid={fieldErrors[field.name] ? true : undefined}
+                    aria-describedby={
+                      fieldErrors[field.name] ? `${fieldId}-error` : undefined
+                    }
+                    onChange={(e) => {
+                      const file = e.currentTarget.files?.[0];
+                      if (!file) {
+                        setFieldError(field.name, null);
+                        setError(null);
+                        return;
+                      }
+                      const fileError = validateFileField(field, file);
+                      if (fileError) {
+                        e.currentTarget.value = "";
+                        setFieldError(field.name, fileError);
+                      } else {
+                        setFieldError(field.name, null);
+                        setError(null);
+                      }
+                    }}
                   />
                 ) : field.type === "checkbox-group" ? (
-                  <div className="options">
+                  <div className="options" id={fieldId} tabIndex={-1}>
                     {field.options?.map((opt) => (
                       <label key={opt} className="option">
                         <input
                           type="checkbox"
                           name={`${field.name}[]`}
                           value={opt}
+                          onChange={() => {
+                            if (fieldErrors[field.name]) {
+                              setFieldError(field.name, null);
+                            }
+                          }}
                         />
                         <span>{opt}</span>
                       </label>
                     ))}
                   </div>
                 ) : field.type === "radio-group" ? (
-                  <div className="options">
+                  <div className="options" id={fieldId} tabIndex={-1}>
                     {field.options?.map((opt) => (
                       <label key={opt} className="option">
                         <input
@@ -262,6 +508,11 @@ export function FormBlock({
                           name={field.name}
                           value={opt}
                           required={field.required}
+                          onChange={() => {
+                            if (fieldErrors[field.name]) {
+                              setFieldError(field.name, null);
+                            }
+                          }}
                         />
                         <span>{opt}</span>
                       </label>
@@ -272,10 +523,57 @@ export function FormBlock({
                     id={fieldId}
                     name={field.name}
                     type={field.type || "text"}
+                    inputMode={
+                      field.type === "tel"
+                        ? "tel"
+                        : field.type === "email"
+                          ? "email"
+                          : field.integer
+                            ? "numeric"
+                            : undefined
+                    }
                     required={field.required}
                     placeholder={field.placeholder}
                     autoComplete={field.autocomplete}
+                    aria-invalid={fieldErrors[field.name] ? true : undefined}
+                    aria-describedby={
+                      fieldErrors[field.name] ? `${fieldId}-error` : undefined
+                    }
+                    onBlur={(e) => {
+                      if (
+                        field.type === "email" ||
+                        field.type === "tel" ||
+                        field.required ||
+                        field.minLength ||
+                        field.integer ||
+                        field.min !== undefined ||
+                        field.max !== undefined
+                      ) {
+                        setFieldError(
+                          field.name,
+                          validateTextValue(field, e.currentTarget.value)
+                        );
+                      }
+                    }}
+                    onChange={(e) => {
+                      if (fieldErrors[field.name]) {
+                        setFieldError(
+                          field.name,
+                          validateTextValue(field, e.currentTarget.value)
+                        );
+                      }
+                    }}
                   />
+                )}
+
+                {fieldErrors[field.name] && (
+                  <span
+                    id={`${fieldId}-error`}
+                    className="field-error"
+                    role="alert"
+                  >
+                    {fieldErrors[field.name]}
+                  </span>
                 )}
 
                 {field.hint && (
@@ -293,6 +591,12 @@ export function FormBlock({
               name="consent"
               value="yes"
               required
+              aria-invalid={fieldErrors.consent ? true : undefined}
+              onChange={(e) => {
+                if (e.currentTarget.checked && fieldErrors.consent) {
+                  setFieldError("consent", null);
+                }
+              }}
             />
             <label htmlFor={`consent-${formName}`} style={{ fontWeight: 400, color: "var(--muted)", cursor: "pointer" }}>
               I agree to Servicechai contacting me about this request, as described in the{" "}
@@ -302,6 +606,13 @@ export function FormBlock({
               . <span className="req">*</span>
             </label>
           </div>
+          {fieldErrors.consent && (
+            <div className="field full" style={{ marginTop: "-10px" }}>
+              <span className="field-error" role="alert">
+                {fieldErrors.consent}
+              </span>
+            </div>
+          )}
         </div>
 
         {error && (

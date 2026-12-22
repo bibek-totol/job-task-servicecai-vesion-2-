@@ -84,6 +84,15 @@ fi
 DOMAIN_VAL="$(read_env .env.production DOMAIN)"
 DOMAIN_VAL="${DOMAIN_VAL:-:80}"
 FORM_ENDPOINT_VAL="$(read_env .env.production NEXT_PUBLIC_FORM_ENDPOINT)"
+TEAMS_HR_VAL="$(read_env .env.production TEAMS_WEBHOOK_HR)"
+TEAMS_BIZ_VAL="$(read_env .env.production TEAMS_WEBHOOK_Business)"
+
+if [[ -z "$TEAMS_HR_VAL" ]]; then
+  warn "TEAMS_WEBHOOK_HR is empty in .env.production — /careers/apply will return 500 until set."
+fi
+if [[ -z "$TEAMS_BIZ_VAL" ]]; then
+  warn "TEAMS_WEBHOOK_Business is empty in .env.production — business/contact forms will return 500 until set."
+fi
 
 ACTIVE_SLOT="$(tr -d '[:space:]' < .deploy/active-slot)"
 BLUE_TAG="$(read_env .deploy/slots.env BLUE_TAG)"
@@ -130,6 +139,7 @@ fi
 # 4. Graceful Caddy switchover
 DOMAIN="$DOMAIN_VAL" BLUE_TAG="$NEW_BLUE_TAG" GREEN_TAG="$NEW_GREEN_TAG" \
   docker compose up -d --no-deps caddy
+sleep 1
 
 log "Switching traffic: app-${ACTIVE_SLOT} -> app-${TARGET_SLOT}..."
 write_upstream "$TARGET_SLOT"
@@ -166,6 +176,11 @@ docker images --format '{{.Repository}}:{{.Tag}}' servicechai-web \
   | grep -v ":${NEW_GREEN_TAG}$" \
   | tail -n +2 \
   | xargs -r docker rmi >/dev/null 2>&1 || true
+
+FAILED_COUNT="$(docker exec "servicechai-app-${TARGET_SLOT}" sh -c 'ls -1 /app/data/queue/failed/*.json 2>/dev/null | wc -l' 2>/dev/null | tr -d '[:space:]' || echo "0")"
+if [[ "${FAILED_COUNT:-0}" -gt 0 ]]; then
+  warn "${FAILED_COUNT} failed Teams job(s) found in /app/data/queue/failed/ — inspect container volume."
+fi
 
 ok "Zero-downtime update complete! Active: ${TARGET_SLOT} (${NEW_TAG})."
 

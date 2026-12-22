@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Space_Grotesk } from "next/font/google";
+import { DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
@@ -10,9 +11,11 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
+const gravity = localFont({
+  src: "../public/Gravity-Book.otf",
+  weight: "400",
+  style: "normal",
+  variable: "--font-gravity",
   display: "swap",
 });
 
@@ -41,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${spaceGrotesk.variable} scroll-smooth antialiased`}
+      className={`${dmSans.variable} ${gravity.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-bg text-text antialiased">
         <Header />

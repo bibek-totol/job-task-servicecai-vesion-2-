@@ -48,8 +48,10 @@ export const config = {
      * - _next/image (image optimization API)
      * - assets/ (public logos, marks, icons)
      * - api/health (Docker / reverse-proxy healthcheck)
+     * - api/careers/cv (signed expiring CV download links checked inside the route handler)
+     * - api/business/rfp (signed expiring RFP download links checked inside the route handler)
      * - favicon.ico, sitemap.xml, robots.txt
      */
-    "/((?!_next/static|_next/image|assets|api/health|favicon.ico|sitemap.xml|robots.txt).*)",
+    "/((?!_next/static|_next/image|assets|api/health|api/careers/cv|api/business/rfp|favicon.ico|sitemap.xml|robots.txt).*)",
   ],
 };

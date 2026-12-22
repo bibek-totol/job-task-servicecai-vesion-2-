@@ -23,7 +23,7 @@ switch ($Action) {
     ssh -t $target "cd '$AppDir' && bash scripts/rollback.sh"
   }
   "status" {
-    ssh $target "cd '$AppDir' && echo 'Active slot:' && cat .deploy/active-slot && echo '' && cat .deploy/slots.env && echo '' && docker ps --filter 'name=servicechai'"
+    ssh $target "cd '$AppDir' && echo 'Active slot:' && cat .deploy/active-slot && echo '' && cat .deploy/slots.env && echo '' && docker ps --filter 'name=servicechai' && SLOT=`$(tr -d '[:space:]' < .deploy/active-slot) && echo '' && echo 'Storage counts (active container):' && docker exec servicechai-app-`$SLOT sh -c 'echo CVs: `$(ls -1 /app/data/cvs/*.pdf 2>/dev/null | wc -l); echo RFPs: `$(ls -1 /app/data/rfps/*.pdf 2>/dev/null | wc -l); echo Queue pending: `$(ls -1 /app/data/queue/*.json 2>/dev/null | wc -l); echo Queue failed: `$(ls -1 /app/data/queue/failed/*.json 2>/dev/null | wc -l)'"
   }
 }
 

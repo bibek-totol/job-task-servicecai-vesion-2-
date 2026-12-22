@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 const FIELDS: FormFieldDef[] = [
-  { label: "Name", name: "name", type: "text", required: true, autocomplete: "name" },
+  { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },
   { label: "Email", name: "email", type: "email", required: true, autocomplete: "email" },
   { label: "Organisation", name: "organisation", type: "text", required: true, autocomplete: "organization" },
   {
@@ -37,6 +37,7 @@ const FIELDS: FormFieldDef[] = [
     name: "message",
     type: "textarea",
     required: true,
+    minLength: 10,
     fullWidth: true,
   },
 ];
@@ -71,6 +72,7 @@ export default function InvestorEnquiryPage() {
           <div className="form-layout">
             <FormBlock
               formName="investor-enquiry"
+              endpoint="/api/business/submit"
               fields={FIELDS}
               submitLabel="Send enquiry"
               successTitle="Thank you — your enquiry has reached our leadership team"

@@ -28,7 +28,7 @@ const CHANNELS = [
 ];
 
 const FIELDS: FormFieldDef[] = [
-  { label: "Name", name: "name", type: "text", required: true, autocomplete: "name" },
+  { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },
   { label: "Work email", name: "email", type: "email", required: true, autocomplete: "email" },
   { label: "Company", name: "company", type: "text", required: true, autocomplete: "organization" },
   { label: "Country", name: "country", type: "text", required: true, autocomplete: "country-name" },
@@ -72,8 +72,9 @@ const FIELDS: FormFieldDef[] = [
     label: "Upload your RFP or requirements",
     name: "rfp_file",
     type: "file",
-    accept: ".pdf,.doc,.docx,.xls,.xlsx",
-    hint: "PDF, Word or Excel file",
+    accept: ".pdf,application/pdf",
+    maxSizeBytes: 5 * 1024 * 1024,
+    hint: "PDF only, maximum 5 MB",
     fullWidth: true,
   },
   {
@@ -122,6 +123,7 @@ export default function RequestProposalPage() {
           <div className="form-layout">
             <FormBlock
               formName="request-a-proposal"
+              endpoint="/api/business/submit"
               fields={FIELDS}
               submitLabel="Send request"
               successTitle="Thank you — your request is with our solutions team"

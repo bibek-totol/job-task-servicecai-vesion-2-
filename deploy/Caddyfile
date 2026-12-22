@@ -1,6 +1,11 @@
 {$DOMAIN::80} {
 	encode zstd gzip
 
+	# Guard server memory while leaving headroom above 5 MB RFP / 2.5 MB CV uploads
+	request_body {
+		max_size 10MB
+	}
+
 	header {
 		X-Content-Type-Options "nosniff"
 		X-Frame-Options "SAMEORIGIN"

@@ -29,8 +29,8 @@ export function SectionHead({
   const layoutClass = row
     ? "section-head row"
     : single
-    ? "section-head single"
-    : "section-head";
+      ? "section-head single"
+      : "section-head";
 
   if (row) {
     return (
@@ -59,11 +59,11 @@ export function SectionHead({
 
   return (
     <div id={id} className={`${layoutClass} ${className}`.trim()}>
-      <div className="title">
+      <div className="title -mb-12">
         {eyebrow && <p className={eyebrowClass}>{eyebrow}</p>}
-        <h2 id={h2Id}>{title}</h2>
+        <h2 className="" id={h2Id}>{title}</h2>
       </div>
-      {lede && <p className="lede">{lede}</p>}
+      {lede && <p className="lede mb-10">{lede}</p>}
     </div>
   );
 }

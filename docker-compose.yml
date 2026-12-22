@@ -12,6 +12,13 @@ x-app-common: &app-common
     NODE_ENV: production
     PORT: "3000"
     HOSTNAME: "0.0.0.0"
+    CV_STORAGE_DIR: /app/data/cvs
+    RFP_STORAGE_DIR: /app/data/rfps
+    TEAMS_QUEUE_DIR: /app/data/queue
+  volumes:
+    - cv_uploads:/app/data/cvs
+    - rfp_uploads:/app/data/rfps
+    - teams_queue:/app/data/queue
   expose:
     - "3000"
   mem_limit: 1024m
@@ -72,4 +79,7 @@ networks:
 volumes:
   caddy_data:
   caddy_config:
+  cv_uploads:
+  rfp_uploads:
+  teams_queue:
 

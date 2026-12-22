@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const FIELDS: FormFieldDef[] = [
-  { label: "Name", name: "name", type: "text", required: true, autocomplete: "name" },
+  { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },
   { label: "Work email", name: "email", type: "email", required: true, autocomplete: "email" },
   { label: "Company", name: "company", type: "text", autocomplete: "organization" },
   { label: "Country", name: "country", type: "text", autocomplete: "country-name" },
@@ -21,6 +21,7 @@ const FIELDS: FormFieldDef[] = [
     name: "message",
     type: "textarea",
     required: true,
+    minLength: 10,
     fullWidth: true,
   },
 ];
@@ -70,6 +71,7 @@ export default function ContactPage() {
               <h2 className="h3">Send us a message</h2>
               <FormBlock
                 formName="general-enquiry"
+                endpoint="/api/business/submit"
                 fields={FIELDS}
                 submitLabel="Send message"
                 successTitle="Thanks — we’ve got your message"

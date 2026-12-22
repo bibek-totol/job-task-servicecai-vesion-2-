@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const FIELDS: FormFieldDef[] = [
-  { label: "Name", name: "name", type: "text", required: true, autocomplete: "name" },
+  { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },
   { label: "Work email", name: "email", type: "email", required: true, autocomplete: "email" },
   { label: "Company", name: "company", type: "text", required: true, autocomplete: "organization" },
   { label: "Country", name: "country", type: "text", required: true, autocomplete: "country-name" },
@@ -49,6 +49,7 @@ export default function CostComparisonPage() {
           <div className="form-layout">
             <FormBlock
               formName="cost-comparison"
+              endpoint="/api/business/submit"
               fields={FIELDS}
               submitLabel="Send me the comparison"
               successTitle="It’s on its way to your inbox"

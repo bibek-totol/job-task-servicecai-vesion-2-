@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import {
   PageHero,
   SectionHead,
@@ -129,59 +130,99 @@ const COMPANY_VALUES = [
   },
 ];
 
-const LEADERS_EXEC = [
+interface Leader {
+  initials: string;
+  name: string;
+  role: string;
+  bio: string;
+  image?: string;
+  linkedin?: string;
+}
+
+function LinkedInIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19ZM8.34 17V10.67H6.23V17H8.34ZM7.29 9.8C8.02 9.8 8.48 9.32 8.48 8.71C8.47 8.09 8.02 7.62 7.3 7.62C6.58 7.62 6.11 8.09 6.11 8.71C6.11 9.32 6.57 9.8 7.28 9.8H7.29ZM17.77 17V13.38C17.77 11.44 16.73 10.54 15.35 10.54C14.23 10.54 13.73 11.15 13.45 11.58V11.6H13.44L13.45 11.58V10.67H11.34C11.37 11.27 11.34 17 11.34 17H13.45V13.46C13.45 13.27 13.46 13.09 13.52 12.95C13.67 12.58 14.01 12.19 14.59 12.19C15.35 12.19 15.66 12.77 15.66 13.62V17H17.77Z" />
+    </svg>
+  );
+}
+
+const LEADERS_EXEC: Leader[] = [
   {
     initials: "DG",
-    name: "Dipto Ghosal",
+    name: "Dipto",
     role: "Chief Executive Officer",
     bio: "20+ years in global BPM with iSON Xperiences, Reliance Jio, Startek and Genex Infosys.",
+    image: "/assets/img/team/Dipto Ghosal.jpg",
+    linkedin: "https://bd.linkedin.com/in/dipto-ghosal",
   },
   {
     initials: "RH",
-    name: "Rafel Hossain",
+    name: "Rafel",
     role: "VP, Business Support",
     bio: "25+ years in CX, building and running large regional and international contact centres. Formerly Genex, Banglalink, Airtel and Grameenphone.",
+    image: "/assets/img/team/Rafel Hossain.jpg",
+    linkedin: "https://www.linkedin.com/in/rafel/",
   },
   {
     initials: "SI",
-    name: "Sydul Islam",
+    name: "Sydul",
     role: "VP - Strategy, Chief of Staff ",
     bio: "25+ years in CX strategy, workforce management, data analytics and business support. Formerly Genex, Robi and Kallol Group of Industries.",
+    image: "/assets/img/team/Sydul Islam.jpg",
+    linkedin: "https://www.linkedin.com/in/sydul-islam-b806a355",
   },
 
 ];
 
-const LEADERS_DELIVERY = [
+const LEADERS_DELIVERY: Leader[] = [
 
   {
     initials: "IS",
-    name: "Md. Imran Shahriar",
+    name: "Imran",
     role: "General Manager, IT",
     bio: "16+ years in IT infrastructure, network security, DC operations and digital transformation. Formerly Qubee, Samsung C&T, Bashundhara Group and Genex Infosys.",
+    image: "/assets/img/team/Md. Imran Shahriar.jpg",
+    linkedin: "https://www.linkedin.com/in/imran-shahriar-025bb064",
   },
   {
     initials: "SP",
     name: "Shah Paran",
-    role: "Head of Service Delivery",
+    role: "Head, Service Delivery",
     bio: "15+ years in CX, building and running large regional and international contact centres. Formerly Genex, Digicon and Airtel.",
+    image: "/assets/img/team/Shah Paran.jpg",
+    linkedin: "https://www.linkedin.com/in/md-shah-paran-4a4162ba",
   },
   {
     initials: "TH",
-    name: "Tapas Howlader",
+    name: "Tapas",
     role: "Head, Learning & Development",
     bio: "20+ years across customer experience, operations and capability development. Formerly DHL Express, Banglalink, Citycell and Grameen Health-Tech.",
+    image: "/assets/img/team/Tapas Howlader.jpg",
+    linkedin: "https://www.linkedin.com/in/tapas-howlader-71032b266/",
   },
   {
     initials: "RR",
-    name: "Raihana Rafiq",
+    name: "Raihana",
     role: "Senior Manager, People & Culture",
     bio: "12+ years in workplace culture, engagement and talent development — the work behind our low attrition. Formerly Genex, Riseup Labs and SSL.",
+    image: "/assets/img/team/Raihana Rafiq.jpg",
+    linkedin: "https://www.linkedin.com/in/raihana-rafiq-29b57084",
   },
   {
     initials: "DC",
-    name: "Darshan R Chowdhury",
+    name: "Darshan",
     role: "Site Head, Service Delivery - Chattogram",
     bio: "11+ years in CX, service delivery and business transitions, with workforce planning and QA. Formerly Genex Infosys.",
+    image: "/assets/img/team/Darshan.jpg",
+    linkedin: "https://www.linkedin.com/in/darshan-raj-chowdhury"
   },
 
 ];
@@ -294,52 +335,101 @@ export default function AboutPage() {
 
       {/* Leadership Section */}
       <section id="leadership" className="section section-ground scroll-mt-[135px]">
-        <div className="container">
+        <div className="container ">
           <SectionHead
             eyebrow="Leadership"
-            title="140+ years of combined operating experience"
-            lede="Named functional owners on your account from day one."
+            title="Smart Enough to Automate. Human Enough to Care."
+            lede="500+ people. Digitally sharp. Operationally tight. Powered by learning, empathy and judgement, so the human behind the tech always shines through."
+            single
+            className="leadership-intro"
           />
 
-          <h3 className="h3" style={{ fontSize: "20px", marginBottom: "20px" }}>
-            Executive committee
+          <h3 className="h3 leaders-heading" style={{ fontSize: "20px" }}>
+            Executive Committee
           </h3>
-          <div className="grid grid-4 mb-12">
+          <div className="leaders-row mb-12">
             {LEADERS_EXEC.map((l) => (
               <article key={l.name} className="card person">
-                <div className="avatar" aria-hidden="true">
-                  {l.initials}
-                </div>
+                {l.image ? (
+                  <div className="person-photo">
+                    <Image
+                      src={l.image}
+                      alt={l.name}
+                      width={400}
+                      height={400}
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
+                      className="person-photo-img"
+                    />
+                  </div>
+                ) : (
+                  <div className="person-photo person-photo-placeholder" aria-hidden="true">
+                    {l.initials}
+                  </div>
+                )}
+
                 <h3>{l.name}</h3>
                 <p className="role">{l.role}</p>
-                <p className="bio">{l.bio}</p>
+                {l.linkedin && (
+                  <a
+                    href={l.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${l.name} on LinkedIn`}
+                    className="person-linkedin"
+                  >
+                    <LinkedInIcon />
+                  </a>
+                )}
               </article>
             ))}
           </div>
 
           <h3
-            className="h3 mt-40"
-            style={{ fontSize: "20px", marginBottom: "20px" }}
+            className="h3 leaders-heading mt-40"
+            style={{ fontSize: "20px" }}
           >
-            Delivery leadership
+            Delivery Leadership
           </h3>
-          <div className="grid grid-4">
+          <div className="leaders-row">
             {LEADERS_DELIVERY.map((l) => (
               <article key={l.name} className="card person">
-                <div className="avatar" aria-hidden="true">
-                  {l.initials}
-                </div>
+                {l.image ? (
+                  <div className="person-photo">
+                    <Image
+                      src={l.image}
+                      alt={l.name}
+                      width={400}
+                      height={400}
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
+                      className="person-photo-img"
+                    />
+                  </div>
+                ) : (
+                  <div className="person-photo person-photo-placeholder" aria-hidden="true">
+                    {l.initials}
+                  </div>
+                )}
                 <h3>{l.name}</h3>
                 <p className="role">{l.role}</p>
-                {/* <p className="bio">{l.bio}</p> */}
+                {l.linkedin && (
+                  <a
+                    href={l.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${l.name} on LinkedIn`}
+                    className="person-linkedin"
+                  >
+                    <LinkedInIcon />
+                  </a>
+                )}
               </article>
             ))}
           </div>
         </div>
-      </section>
+      </section >
 
       {/* Governance & Quality Section */}
-      <section id="governance" className="section section-white scroll-mt-[135px]">
+      < section id="governance" className="section section-white scroll-mt-[135px]" >
         <div className="container">
           <SectionHead
             eyebrow="Governance, quality and security"
@@ -382,10 +472,10 @@ export default function AboutPage() {
             <CheckList items={CONTRACT_COMMITMENTS} />
           </div>
         </div>
-      </section>
+      </section >
 
       {/* Delivery Centres Section */}
-      <section
+      < section
         id="delivery-centres"
         className="section section-ground scroll-mt-[135px]"
       >
@@ -428,10 +518,10 @@ export default function AboutPage() {
             </article>
           </div>
         </div>
-      </section>
+      </section >
 
       {/* Sustainability Section */}
-      <section
+      < section
         id="sustainability"
         className="section section-white scroll-mt-[135px]"
       >
@@ -488,20 +578,21 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </section >
 
       {/* Final CTA */}
-      <CtaBand
+      < CtaBand
         title="See how we work"
         text="Visit the floor, meet the team and audit the controls — or start with a call."
-        buttons={[
-          <Button key="visit" href="/contact/site-visit" variant="mint" arrow>
-            Book a site visit
-          </Button>,
-          <Button key="call" href="/contact/book-a-call" variant="ghost">
-            Book a discovery call
-          </Button>,
-        ]}
+        buttons={
+          [
+            <Button key="visit" href="/contact/site-visit" variant="mint" arrow>
+              Book a site visit
+            </Button>,
+            <Button key="call" href="/contact/book-a-call" variant="ghost">
+              Book a discovery call
+            </Button>,
+          ]}
       />
     </>
   );

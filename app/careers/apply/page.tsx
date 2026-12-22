@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { PageHero, CheckList, Todo } from "@/components/ui";
+import { PageHero, CheckList } from "@/components/ui";
 import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 
 export const metadata: Metadata = {
@@ -73,9 +73,10 @@ const FIELDS: FormFieldDef[] = [
     label: "Upload your CV",
     name: "cv",
     type: "file",
-    accept: ".pdf,.doc,.docx",
+    accept: ".pdf,application/pdf",
+    maxSizeBytes: 2.5 * 1024 * 1024,
     required: true,
-    hint: "PDF or Word",
+    hint: "PDF only, maximum 2.5 MB",
     fullWidth: true,
   },
 ];
@@ -108,6 +109,7 @@ export default function ApplyPage() {
           <div className="form-layout">
             <FormBlock
               formName="job-application"
+              endpoint="/api/careers/apply"
               fields={FIELDS}
               submitLabel="Submit application"
               successTitle="Thank you for applying"

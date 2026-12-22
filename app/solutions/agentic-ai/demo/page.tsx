@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const FIELDS: FormFieldDef[] = [
-  { label: "Name", name: "name", type: "text", required: true, autocomplete: "name" },
+  { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },
   { label: "Work email", name: "email", type: "email", required: true, autocomplete: "email" },
   { label: "Company", name: "company", type: "text", required: true, autocomplete: "organization" },
   { label: "Country", name: "country", type: "text", autocomplete: "country-name" },
@@ -69,6 +69,7 @@ export default function AiDemoPage() {
           <div className="form-layout">
             <FormBlock
               formName="ai-demo"
+              endpoint="/api/business/submit"
               fields={FIELDS}
               submitLabel="Book my demo"
               successTitle="Your demo request is in"

@@ -124,6 +124,7 @@ chmod +x scripts/*.sh 2>/dev/null || true
 # If already deployed, perform zero-downtime update instead
 if [[ -f ".deploy/active-slot" ]] && docker ps --format '{{.Names}}' | grep -q '^servicechai-caddy$'; then
   log "Existing deployment found — running zero-downtime update..."
+  exec 9>&-
   exec bash "${APP_DIR}/scripts/update.sh" --skip-pull
 fi
 
@@ -132,7 +133,8 @@ if [[ ! -f ".env.production" ]]; then
   log "Creating .env.production..."
   ENV_DOMAIN="${DOMAIN:-}"
   ENV_PASSWORD="${SITE_PASSWORD:-}"
-  ENV_FORM_ENDPOINT="${NEXT_PUBLIC_FORM_ENDPOINT:-}"
+  ENV_TEAMS_HR="${TEAMS_WEBHOOK_HR:-}"
+  ENV_TEAMS_BUSINESS="${TEAMS_WEBHOOK_Business:-}"
 
   if [[ -z "$ENV_DOMAIN" && -t 0 ]]; then
     read -r -p "Domain for HTTPS (e.g. servicechai.com, Enter for :80 HTTP): " ENV_DOMAIN
@@ -148,13 +150,21 @@ if [[ ! -f ".env.production" ]]; then
     warn "Generated random SITE_PASSWORD — check ${APP_DIR}/.env.production"
   fi
 
+  if [[ -z "$ENV_TEAMS_HR" && -t 0 ]]; then
+    read -r -p "Teams HR webhook URL (TEAMS_WEBHOOK_HR, Enter to set later): " ENV_TEAMS_HR
+  fi
+  if [[ -z "$ENV_TEAMS_BUSINESS" && -t 0 ]]; then
+    read -r -p "Teams Business webhook URL (TEAMS_WEBHOOK_Business, Enter to set later): " ENV_TEAMS_BUSINESS
+  fi
+
   ENV_SECRET="$(openssl rand -base64 32 | tr -d '\n')"
   umask 077
   cat > .env.production <<EOF
 DOMAIN="${ENV_DOMAIN}"
 SITE_PASSWORD="${ENV_PASSWORD}"
 SITE_PASSWORD_SECRET="${ENV_SECRET}"
-NEXT_PUBLIC_FORM_ENDPOINT="${ENV_FORM_ENDPOINT}"
+TEAMS_WEBHOOK_HR="${ENV_TEAMS_HR}"
+TEAMS_WEBHOOK_Business="${ENV_TEAMS_BUSINESS}"
 EOF
   ok ".env.production created."
 fi
@@ -162,6 +172,15 @@ fi
 DOMAIN_VAL="$(read_env .env.production DOMAIN)"
 DOMAIN_VAL="${DOMAIN_VAL:-:80}"
 FORM_ENDPOINT_VAL="$(read_env .env.production NEXT_PUBLIC_FORM_ENDPOINT)"
+TEAMS_HR_VAL="$(read_env .env.production TEAMS_WEBHOOK_HR)"
+TEAMS_BIZ_VAL="$(read_env .env.production TEAMS_WEBHOOK_Business)"
+
+if [[ -z "$TEAMS_HR_VAL" ]]; then
+  warn "TEAMS_WEBHOOK_HR is empty — /careers/apply will return 500 until configured in .env.production."
+fi
+if [[ -z "$TEAMS_BIZ_VAL" ]]; then
+  warn "TEAMS_WEBHOOK_Business is empty — business/contact forms will return 500 until configured in .env.production."
+fi
 
 # 6. Build and launch blue slot + Caddy
 IMAGE_TAG="$(git rev-parse --short HEAD)"

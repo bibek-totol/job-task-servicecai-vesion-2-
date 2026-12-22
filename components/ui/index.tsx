@@ -7,6 +7,7 @@ export * from "./QuickJumpNav";
 import React from "react";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
+import { SITE_URL } from "@/lib/seo";
 import { BtnRow } from "./Button";
 
 export function PhotoPlaceholder({
@@ -35,8 +36,42 @@ export function Breadcrumbs({
   items: BreadcrumbItem[];
   className?: string;
 }) {
+  const breadcrumbJsonLd =
+    items.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: items.map((item, index) => {
+            const entry: {
+              "@type": "ListItem";
+              position: number;
+              name: string;
+              item?: string;
+            } = {
+              "@type": "ListItem",
+              position: index + 1,
+              name: item.label,
+            };
+            if (item.href && index < items.length - 1) {
+              entry.item = item.href.startsWith("http")
+                ? item.href
+                : `${SITE_URL}${item.href.startsWith("/") ? item.href : `/${item.href}`}`;
+            }
+            return entry;
+          }),
+        }
+      : null;
+
   return (
     <nav aria-label="Breadcrumb" className={className}>
+      {breadcrumbJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbJsonLd),
+          }}
+        />
+      )}
       <ol className="breadcrumb">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

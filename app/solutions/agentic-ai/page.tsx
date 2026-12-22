@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   PageHero,
   SectionHead,
@@ -12,11 +13,12 @@ import {
   Convo,
 } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/agentic-ai",
   title: "Agentic AI Voice & Chat Agents | Servicechai",
   description:
     "Humanised AI voice and chat agents in 75+ languages that resolve high-volume intents and hand off warm to trained human agents — no repeats.",
-};
+});
 
 const HOW_IT_WORKS = [
   { when: "Step 1", title: "Answers first", text: "By voice or chat, day or night, in the customer’s language." },

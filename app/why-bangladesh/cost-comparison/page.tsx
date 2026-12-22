@@ -1,13 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero, CheckList, Button } from "@/components/ui";
 import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/why-bangladesh/cost-comparison",
   title: "Cost Comparison: Bangladesh vs India & the Philippines | Servicechai",
   description:
     "See how a Servicechai team compares with traditional offshore destinations on fully loaded cost per FTE, and where the saving comes from.",
-};
+});
 
 const FIELDS: FormFieldDef[] = [
   { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },

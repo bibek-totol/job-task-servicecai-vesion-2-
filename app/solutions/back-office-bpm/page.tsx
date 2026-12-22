@@ -1,11 +1,13 @@
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
 import { PageHero, SectionHead, CheckList, ChipList, Steps, CtaBand, Button } from '@/components/ui';
 
-export const metadata: Metadata = {
-  title: 'Back Office & BPM Outsourcing | Servicechai',
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/back-office-bpm",
+  title: "Back Office & BPM Outsourcing | Servicechai",
   description:
-    'KYC, document verification, content moderation, finance, payroll and RPA from Bangladesh — high accuracy, lower cost, audited to your standard.',
-};
+    "KYC, document verification, content moderation, finance, payroll and RPA from Bangladesh — high accuracy, lower cost, audited to your standard.",
+});
 
 export default function BackOfficeBpmPage() {
   const processesCol1 = [

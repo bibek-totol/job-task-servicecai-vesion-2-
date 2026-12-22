@@ -1,13 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero, Todo } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/privacy-policy",
   title: "Privacy Policy | Servicechai",
   description:
-    "How Service Chai BD Limited  collects, uses, stores and protects personal information through servicechai.com.",
-};
+    "How Service chai BD Limited collects, uses, stores and protects personal information through servicechai.com.",
+});
 
 const POLICY_SECTIONS = [
   { id: "who-we-are", num: "1", title: "Who we are and what this policy covers" },
@@ -33,7 +35,7 @@ export default function PrivacyPolicyPage() {
           { label: "Privacy policy" },
         ]}
         title="Privacy policy"
-        intro="How Service Chai BD Limited  collects, uses, stores and protects personal information through servicechai.com."
+        intro="How Service chai BD Limited  collects, uses, stores and protects personal information through servicechai.com."
       />
 
       <section className="section section-white">
@@ -565,7 +567,7 @@ export default function PrivacyPolicyPage() {
                 <p>For any question about this policy or your information:</p>
 
                 <div className="legal-contact-card">
-                  <h3>Service Chai BD Limited</h3>
+                  <h3>Service chai BD Limited</h3>
                   <address>
                     TA 131, Wakil Tower, Gulshan Badda Link Road, Gulshan, Dhaka,
                     Bangladesh

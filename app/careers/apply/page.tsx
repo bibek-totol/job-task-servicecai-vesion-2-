@@ -1,13 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero, CheckList } from "@/components/ui";
 import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/careers/apply",
   title: "Apply | Careers at Servicechai",
   description:
     "Apply for a job at Servicechai in Dhaka or Chattogram. It takes about five minutes.",
-};
+});
 
 const ROLES = [
   "CX associates",

@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import React from "react";
+import {
+  buildPageMetadata,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  path: "/",
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+});
 import { HomeHero } from "@/components/sections/HomeHero";
 import { Stats } from "@/components/sections/Stats";
 import { SolutionsSection } from "@/components/sections/SolutionsSection";

@@ -1,11 +1,13 @@
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
 import { PageHero, SectionHead, Card, Steps, CtaBand, Button, Todo } from '@/components/ui';
 
-export const metadata: Metadata = {
-  title: 'CX Consulting & Analytics | Servicechai',
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/cx-consulting-analytics",
+  title: "CX Consulting & Analytics | Servicechai",
   description:
-    'Voice-of-customer analytics, contact reduction, training and process re-engineering that lower cost per contact and lift customer experience.',
-};
+    "Voice-of-customer analytics, contact reduction, training and process re-engineering that lower cost per contact and lift customer experience.",
+});
 
 export default function CxConsultingAnalyticsPage() {
   const stepsData = [

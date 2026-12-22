@@ -1,12 +1,14 @@
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
 import { IndustryVerticalTemplate, type IndustryConfig } from '@/components/sections/IndustryVerticalTemplate';
 import { CheckList } from '@/components/ui';
 
-export const metadata: Metadata = {
-  title: 'Banking & Financial Services CX Outsourcing | Servicechai',
+export const metadata: Metadata = buildPageMetadata({
+  path: "/industries/banking-financial-services",
+  title: "Banking & Financial Services CX Outsourcing | Servicechai",
   description:
-    'Account servicing, KYC, collections and digital banking support with strict access controls and audited quality, delivered from Bangladesh.',
-};
+    "Account servicing, KYC, collections and digital banking support with strict access controls and audited quality, delivered from Bangladesh.",
+});
 
 const bfsiConfig: IndustryConfig = {
   slug: 'banking-financial-services',

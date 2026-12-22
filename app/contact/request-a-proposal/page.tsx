@@ -1,13 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
-import { PageHero, CheckList, Todo } from "@/components/ui";
+import { buildPageMetadata } from "@/lib/seo";
+import { PageHero, CheckList } from "@/components/ui";
 import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/contact/request-a-proposal",
   title: "Request a Proposal | Servicechai",
   description:
     "Share your requirements or RFP and receive a scoped, SLA-backed proposal from Servicechai.",
-};
+});
 
 const SERVICES = [
   "Omnichannel CX management",
@@ -110,11 +112,7 @@ export default function RequestProposalPage() {
         eyebrow="Request a proposal"
         title="Request a proposal"
         intro={
-          <>
-            Share your requirements or RFP. We’ll come back with questions within{" "}
-            <Todo>two working days</Todo> and a scoped, SLA-backed proposal within{" "}
-            <Todo>two to three weeks</Todo>.
-          </>
+          "Share your requirements or RFP. We’ll come back with clarifying questions and a scoped, SLA-backed proposal."
         }
       />
 

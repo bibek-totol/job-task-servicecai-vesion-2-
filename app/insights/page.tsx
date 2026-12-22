@@ -1,13 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero, SectionHead } from "@/components/ui";
 import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/insights",
   title: "Insights: Offshore CX, AI and Bangladesh | Servicechai",
   description:
     "Case studies and practical articles on offshore customer experience, agentic AI and building delivery teams in Bangladesh.",
-};
+});
 
 const ARTICLES = [
   {

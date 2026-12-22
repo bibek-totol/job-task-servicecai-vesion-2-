@@ -3,6 +3,13 @@ import { DM_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -23,12 +30,6 @@ export const viewport: Viewport = {
   themeColor: "#112136",
 };
 
-const SITE_URL = "https://servicechai.com";
-const SITE_NAME = "Servicechai";
-const SITE_TITLE = "Servicechai | CX Management, BPM & GCC from Bangladesh";
-const SITE_DESCRIPTION =
-  "Omnichannel customer care, agentic AI and back-office operations from Bangladesh. COPC-compliant quality, ~15% attrition and up to 30% lower cost.";
-
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -42,7 +43,7 @@ const structuredData = {
       "@type": "Organization",
       name: SITE_NAME,
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/assets/img/icon-512.png`,
+      logo: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
     },
   ],
 };
@@ -50,21 +51,21 @@ const structuredData = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    template: "%s | Servicechai",
-    default: SITE_TITLE,
+    template: `%s | ${SITE_NAME}`,
+    default: DEFAULT_TITLE,
   },
-  description: SITE_DESCRIPTION,
+  description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
   openGraph: {
     type: "website",
     locale: "en_US",
     url: SITE_URL,
     siteName: SITE_NAME,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
     images: [
       {
-        url: "/assets/img/icon-512.png",
+        url: DEFAULT_OG_IMAGE,
         width: 512,
         height: 512,
         alt: SITE_NAME,
@@ -73,9 +74,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: ["/assets/img/icon-512.png"],
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
   icons: {
     icon: [

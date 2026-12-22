@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   PageHero,
   SectionHead,
@@ -10,11 +11,12 @@ import {
 } from "@/components/ui";
 import { Icon, type IconName } from "@/components/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/industries",
   title: "Industries We Serve | Servicechai",
   description:
     "CX, AI and back-office operations for telecom, banking, insurance, microfinance, agri-tech, ed-tech and e-commerce brands.",
-};
+});
 
 interface IndustryOverviewItem {
   id: string;

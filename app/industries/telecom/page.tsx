@@ -1,11 +1,13 @@
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
 import { IndustryVerticalTemplate, type IndustryConfig } from '@/components/sections/IndustryVerticalTemplate';
 
-export const metadata: Metadata = {
-  title: 'Telecom Customer Experience Outsourcing | Servicechai',
+export const metadata: Metadata = buildPageMetadata({
+  path: "/industries/telecom",
+  title: "Telecom Customer Experience Outsourcing | Servicechai",
   description:
-    'Inbound care, provisioning, billing support, retention and outbound campaigns for telecom operators, delivered 24×7 from Bangladesh.',
-};
+    "Inbound care, provisioning, billing support, retention and outbound campaigns for telecom operators, delivered 24×7 from Bangladesh.",
+});
 
 const telecomProofStats = [
   {

@@ -1,11 +1,13 @@
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
 import { IndustryVerticalTemplate, type IndustryConfig } from '@/components/sections/IndustryVerticalTemplate';
 
-export const metadata: Metadata = {
-  title: 'Ed-tech Student Support Outsourcing | Servicechai',
+export const metadata: Metadata = buildPageMetadata({
+  path: "/industries/ed-tech",
+  title: "Ed-tech Student Support Outsourcing | Servicechai",
   description:
-    'Learner onboarding, course and app support, enrolment campaigns and parent helplines for ed-tech platforms.',
-};
+    "Learner onboarding, course and app support, enrolment campaigns and parent helplines for ed-tech platforms.",
+});
 
 const edtechConfig: IndustryConfig = {
   slug: 'ed-tech',

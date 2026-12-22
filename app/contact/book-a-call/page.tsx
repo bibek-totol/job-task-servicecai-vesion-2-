@@ -1,13 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero, CheckList, Todo } from "@/components/ui";
 import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/contact/book-a-call",
   title: "Book a Discovery Call | Servicechai",
   description:
     "Book a 30-minute discovery call with Servicechai on your volumes, channels, systems and pain points.",
-};
+});
 
 const FIELDS: FormFieldDef[] = [
   { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },

@@ -1,13 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero, CheckList } from "@/components/ui";
 import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/agentic-ai/demo",
   title: "Book an AI Demo | Servicechai",
   description:
     "Book a 30-minute demo of Servicechai’s agentic AI voice and chat agents on a use case from your business.",
-};
+});
 
 const FIELDS: FormFieldDef[] = [
   { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },

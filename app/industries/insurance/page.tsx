@@ -1,12 +1,14 @@
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
 import { IndustryVerticalTemplate, type IndustryConfig } from '@/components/sections/IndustryVerticalTemplate';
 import { Todo } from '@/components/ui';
 
-export const metadata: Metadata = {
-  title: 'Insurance Customer Service Outsourcing | Servicechai',
+export const metadata: Metadata = buildPageMetadata({
+  path: "/industries/insurance",
+  title: "Insurance Customer Service Outsourcing | Servicechai",
   description:
-    'Policy servicing, claims intake support, renewals and AI-assisted advisory for insurers, delivered from Bangladesh.',
-};
+    "Policy servicing, claims intake support, renewals and AI-assisted advisory for insurers, delivered from Bangladesh.",
+});
 
 const insuranceConfig: IndustryConfig = {
   slug: 'insurance',

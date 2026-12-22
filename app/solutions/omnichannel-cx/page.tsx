@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   PageHero,
   SectionHead,
@@ -10,11 +11,12 @@ import {
   CtaBand,
 } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/omnichannel-cx",
   title: "Omnichannel Customer Experience Management | Servicechai",
   description:
     "Voice, chat, email, social and messaging from Bangladesh — one team, one knowledge base, 24×7×365 and COPC-compliant quality.",
-};
+});
 
 const CHANNELS = [
   { title: "Voice", text: "Inbound and outbound, predictive dialler, IVR-integrated.", icon: "headset" as const },

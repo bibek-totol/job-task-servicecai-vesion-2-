@@ -1,13 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
-import { PageHero, CheckList, Todo } from "@/components/ui";
+import { buildPageMetadata } from "@/lib/seo";
+import { PageHero, CheckList } from "@/components/ui";
 import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/contact/site-visit",
   title: "Book a Site Visit | Servicechai",
   description:
     "Visit Servicechai’s delivery centres in Dhaka and Chattogram — see the floor, meet the team and audit the controls.",
-};
+});
 
 const FIELDS: FormFieldDef[] = [
   { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },
@@ -54,9 +56,6 @@ const ON_THE_DAY = [
   "A walk through the live floor",
   "Meetings with operations, quality and IT leads",
   "Your audit of our security and data controls",
-  <span key="visa">
-    <Todo>If you help international visitors with visa invitation letters, say so here</Todo>
-  </span>,
 ];
 
 export default function SiteVisitPage() {

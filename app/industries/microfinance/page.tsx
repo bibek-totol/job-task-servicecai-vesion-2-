@@ -1,12 +1,14 @@
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
 import { IndustryVerticalTemplate, type IndustryConfig } from '@/components/sections/IndustryVerticalTemplate';
 import { Todo } from '@/components/ui';
 
-export const metadata: Metadata = {
-  title: 'Microfinance Contact Centre Services | Servicechai',
+export const metadata: Metadata = buildPageMetadata({
+  path: "/industries/microfinance",
+  title: "Microfinance Contact Centre Services | Servicechai",
   description:
-    'Borrower helplines, KYC, repayment reminders and field-officer support for microfinance institutions, by people and AI.',
-};
+    "Borrower helplines, KYC, repayment reminders and field-officer support for microfinance institutions, by people and AI.",
+});
 
 const microfinanceConfig: IndustryConfig = {
   slug: 'microfinance',

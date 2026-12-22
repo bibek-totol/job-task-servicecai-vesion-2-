@@ -1,11 +1,13 @@
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
 import { IndustryVerticalTemplate, type IndustryConfig } from '@/components/sections/IndustryVerticalTemplate';
 
-export const metadata: Metadata = {
-  title: 'Agri-tech Customer Support Services | Servicechai',
+export const metadata: Metadata = buildPageMetadata({
+  path: "/industries/agri-tech",
+  title: "Agri-tech Customer Support Services | Servicechai",
   description:
-    'Farmer helplines, onboarding, input orders, advisory calling and impact surveys for agri-tech platforms.',
-};
+    "Farmer helplines, onboarding, input orders, advisory calling and impact surveys for agri-tech platforms.",
+});
 
 const agritechConfig: IndustryConfig = {
   slug: 'agri-tech',

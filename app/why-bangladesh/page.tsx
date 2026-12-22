@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   PageHero,
   SectionHead,
@@ -9,7 +10,6 @@ import {
   Steps,
   Accordion,
   Button,
-  Todo,
   CtaBand,
   FollowTheSun,
   CertBadges,
@@ -17,11 +17,12 @@ import {
   Leaderboard,
 } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/why-bangladesh",
   title: "Why Bangladesh for Offshore CX | Servicechai",
   description:
     "Up to 30% lower cost than India and the Philippines, ~15% attrition and COPC-compliant quality. See the full case for Bangladesh.",
-};
+});
 
 const ATTRITION_ROWS = [
   ["Servicechai, Bangladesh", <span key="0" className="num">~15%</span>, "Servicechai operating data"],
@@ -268,9 +269,6 @@ export default function WhyBangladeshPage() {
                   "Supervised live calls",
                 ]}
               />
-              <p>
-                <Todo>Confirm the hiring steps</Todo>
-              </p>
             </div>
           </div>
         </div>

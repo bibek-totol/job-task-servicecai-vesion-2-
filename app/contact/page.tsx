@@ -1,15 +1,17 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import { PageHero, Todo } from "@/components/ui";
+import { PageHero } from "@/components/ui";
 import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 import { Icon } from "@/components/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/contact",
   title: "Contact Servicechai | Book a Call or Request a Proposal",
   description:
     "Talk to Servicechai about CX, AI and back-office delivery from Bangladesh. Book a call, send an RFP or visit our Dhaka and Chattogram centres.",
-};
+});
 
 const FIELDS: FormFieldDef[] = [
   { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },
@@ -106,11 +108,7 @@ export default function ContactPage() {
                   <span>Levels 15 &amp; 16, SF Tower, 2 Agrabad C/A, Chattogram</span>
                 </address>
 
-                <p>
-                  Office hours:{" "}
-                  <Todo>Sunday–Thursday, 9:00–18:00 Bangladesh time — confirm</Todo>.
-                  Delivery centres run 24×7.
-                </p>
+                <p>Delivery centres run 24×7.</p>
               </div>
 
               <div className="card">

@@ -1,11 +1,13 @@
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
 import { PageHero, SectionHead, Card, Steps, CtaBand, Button, Todo, ChipList } from '@/components/ui';
 
-export const metadata: Metadata = {
-  title: 'Global Capability Centres in Bangladesh | Servicechai',
+export const metadata: Metadata = buildPageMetadata({
+  path: "/solutions/global-capability-centres",
+  title: "Global Capability Centres in Bangladesh | Servicechai",
   description:
-    'Set up your own global capability centre in Bangladesh for customer service, IT, finance or analytics — local talent at scale, run to your standards.',
-};
+    "Set up your own global capability centre in Bangladesh for customer service, IT, finance or analytics — local talent at scale, run to your standards.",
+});
 
 export default function GlobalCapabilityCentresPage() {
   const gccFunctions = [

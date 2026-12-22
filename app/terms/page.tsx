@@ -1,11 +1,14 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/terms",
   title: "Terms of Use | Servicechai",
-  description: "Servicechai terms of use.",
-};
+  description:
+    "Servicechai terms of use.",
+});
 
 export default function TermsPage() {
   return (

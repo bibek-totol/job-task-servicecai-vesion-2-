@@ -1,11 +1,13 @@
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from 'next';
 import { IndustryVerticalTemplate, type IndustryConfig } from '@/components/sections/IndustryVerticalTemplate';
 
-export const metadata: Metadata = {
-  title: 'E-commerce Customer Support Outsourcing | Servicechai',
+export const metadata: Metadata = buildPageMetadata({
+  path: "/industries/e-commerce",
+  title: "E-commerce Customer Support Outsourcing | Servicechai",
   description:
-    'Order, delivery and returns support, seller onboarding and listing moderation for e-commerce platforms — scaled for peak season.',
-};
+    "Order, delivery and returns support, seller onboarding and listing moderation for e-commerce platforms — scaled for peak season.",
+});
 
 const ecommerceConfig: IndustryConfig = {
   slug: 'e-commerce',

@@ -1,29 +1,20 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   PageHero,
   SectionHead,
   Card,
-  Table,
   Button,
-  Todo,
   CtaBand,
-  LinkArrow,
 } from "@/components/ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/investors",
   title: "Investors | Servicechai",
   description:
     "Servicechai is building a global customer experience company from Bangladesh. See the investment case and contact our leadership.",
-};
-
-const MILESTONES_ROWS = [
-  ["2026", "500+ professionals across Dhaka and Chattogram"],
-  [<Todo key="m1">2026</Todo>, <Todo key="m2">Largest programme ramp, e.g. 600+ seats in X weeks — confirm</Todo>],
-  [<Todo key="m3">Year</Todo>, "ISO 9001:2015 certification"],
-  [<Todo key="m4">Year</Todo>, "Chattogram delivery centre opened"],
-  [<Todo key="m5">2018</Todo>, <>Servicechai founded <Todo>confirm</Todo></>],
-];
+});
 
 export default function InvestorsPage() {
   return (
@@ -109,9 +100,6 @@ export default function InvestorsPage() {
               <p className="lede" style={{ color: "var(--text)" }}>
                 An established board, COPC and Six Sigma-certified leadership, and a
                 clean financial track record.
-              </p>
-              <p className="lede">
-                <Todo>Add your auditor and board members if you want them public</Todo>
               </p>
               <div style={{ paddingTop: "8px" }}>
                 <LinkArrow href="/about#leadership">

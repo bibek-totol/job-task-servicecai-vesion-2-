@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   PageHero,
   SectionHead,
@@ -7,16 +8,16 @@ import {
   CheckList,
   Steps,
   Button,
-  Todo,
   CtaBand,
 } from "@/components/ui";
 import { Icon } from "@/components/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/careers",
   title: "Careers | CX Jobs in Dhaka & Chattogram | Servicechai",
   description:
     "Join 500+ CX professionals in Dhaka and Chattogram. Structured training, weekly coaching and real career paths with a team people stay with.",
-};
+});
 
 const ROLES = [
   "CX associates — voice, chat, email and social",
@@ -32,7 +33,7 @@ const HIRING_STEPS = [
   { title: "Apply online", text: "A short form and your CV." },
   { title: "Assessment", text: "English and aptitude test." },
   { title: "Interview", text: "With our recruitment team and a team leader." },
-  { title: "Offer", text: <Todo>Within X working days</Todo> },
+  { title: "Offer", text: "Offer shared after the final interview." },
   { title: "Training", text: "Training and certification, then your first live contact." },
 ];
 

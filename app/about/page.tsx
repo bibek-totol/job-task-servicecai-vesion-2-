@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import {
   PageHero,
@@ -13,11 +14,12 @@ import {
 } from "@/components/ui";
 import { Icon } from "@/components/icons";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/about",
   title: "About Servicechai | CX Management from Bangladesh",
   description:
     "Servicechai runs customer experience, BPM and GCC operations from Dhaka and Chattogram, led by a team with 140+ years of experience.",
-};
+});
 
 const STATS = [
   { value: "500+", label: "professionals" },

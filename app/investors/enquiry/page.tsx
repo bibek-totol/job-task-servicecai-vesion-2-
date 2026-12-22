@@ -1,12 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
-import { PageHero, CheckList, Todo } from "@/components/ui";
+import { buildPageMetadata } from "@/lib/seo";
+import { PageHero, CheckList } from "@/components/ui";
 import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
+  path: "/investors/enquiry",
   title: "Investor Enquiry | Servicechai",
-  description: "Contact Servicechai’s leadership team about investment.",
-};
+  description:
+    "Contact Servicechai’s leadership team about investment.",
+});
 
 const FIELDS: FormFieldDef[] = [
   { label: "Name", name: "name", type: "text", required: true, minLength: 2, autocomplete: "name" },
@@ -60,10 +63,7 @@ export default function InvestorEnquiryPage() {
         eyebrow="Investors"
         title="Investor enquiry"
         intro={
-          <>
-            Tell us about your organisation and what you’d like to discuss. A member of our leadership team will reply within{" "}
-            <Todo>two working days</Todo>.
-          </>
+          "Tell us about your organisation and what you’d like to discuss. A member of our leadership team will follow up directly."
         }
       />
 

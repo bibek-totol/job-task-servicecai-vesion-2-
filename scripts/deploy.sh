@@ -105,12 +105,20 @@ if command -v ufw >/dev/null 2>&1; then
   ok "UFW active."
 fi
 
-# 4. Clone or update public GitHub repo
+# 4. Clone or update public GitHub repo (supports pre-created .env.production)
 if [[ -d "${APP_DIR}/.git" ]]; then
   log "Updating repo at ${APP_DIR}..."
   git -C "$APP_DIR" fetch origin "$BRANCH"
   git -C "$APP_DIR" checkout "$BRANCH"
   git -C "$APP_DIR" pull --ff-only origin "$BRANCH"
+elif [[ -d "$APP_DIR" ]] && [[ -n "$(ls -A "$APP_DIR" 2>/dev/null)" ]]; then
+  log "Initializing ${REPO_URL} in existing ${APP_DIR} (preserving existing files)..."
+  $SUDO chown "$(id -u):$(id -g)" "$APP_DIR"
+  git -C "$APP_DIR" init
+  git -C "$APP_DIR" remote add origin "$REPO_URL"
+  git -C "$APP_DIR" fetch --depth 1 origin "$BRANCH"
+  git -C "$APP_DIR" checkout -B "$BRANCH" FETCH_HEAD
+  git -C "$APP_DIR" branch --set-upstream-to="origin/${BRANCH}" "$BRANCH" 2>/dev/null || true
 else
   log "Cloning ${REPO_URL} into ${APP_DIR}..."
   $SUDO mkdir -p "$APP_DIR"
@@ -128,52 +136,53 @@ if [[ -f ".deploy/active-slot" ]] && docker ps --format '{{.Names}}' | grep -q '
   exec bash "${APP_DIR}/scripts/update.sh" --skip-pull
 fi
 
-# 5. Create .env.production once (never overwrites)
+# 5. Require separate .env.production on the VPS (never overwrites)
 if [[ ! -f ".env.production" ]]; then
-  log "Creating .env.production..."
-  ENV_DOMAIN="${DOMAIN:-}"
-  ENV_PASSWORD="${SITE_PASSWORD:-}"
-  ENV_TEAMS_HR="${TEAMS_WEBHOOK_HR:-}"
-  ENV_TEAMS_BUSINESS="${TEAMS_WEBHOOK_Business:-}"
-
-  if [[ -z "$ENV_DOMAIN" && -t 0 ]]; then
-    read -r -p "Domain for HTTPS (e.g. servicechai.com, Enter for :80 HTTP): " ENV_DOMAIN
-  fi
-  ENV_DOMAIN="${ENV_DOMAIN:-:80}"
-
-  if [[ -z "$ENV_PASSWORD" && -t 0 ]]; then
-    read -r -s -p "Site password (SITE_PASSWORD): " ENV_PASSWORD
-    echo
-  fi
-  if [[ -z "$ENV_PASSWORD" ]]; then
-    ENV_PASSWORD="$(openssl rand -base64 16 | tr -dc 'A-Za-z0-9' | head -c 16)"
-    warn "Generated random SITE_PASSWORD — check ${APP_DIR}/.env.production"
-  fi
-
-  if [[ -z "$ENV_TEAMS_HR" && -t 0 ]]; then
-    read -r -p "Teams HR webhook URL (TEAMS_WEBHOOK_HR, Enter to set later): " ENV_TEAMS_HR
-  fi
-  if [[ -z "$ENV_TEAMS_BUSINESS" && -t 0 ]]; then
-    read -r -p "Teams Business webhook URL (TEAMS_WEBHOOK_Business, Enter to set later): " ENV_TEAMS_BUSINESS
-  fi
-
+  log "Creating starter .env.production from .env.example..."
   ENV_SECRET="$(openssl rand -base64 32 | tr -d '\n')"
-  umask 077
-  cat > .env.production <<EOF
-DOMAIN="${ENV_DOMAIN}"
-SITE_PASSWORD="${ENV_PASSWORD}"
+  (
+    umask 077
+    if [[ -f ".env.example" ]]; then
+      ENV_SECRET="$ENV_SECRET" awk '
+        /^SITE_PASSWORD_SECRET=/ { print "SITE_PASSWORD_SECRET=\"" ENVIRON["ENV_SECRET"] "\""; next }
+        { print }
+      ' .env.example > .env.production
+    else
+      cat > .env.production <<EOF
+DOMAIN=":80"
+SITE_PASSWORD=""
 SITE_PASSWORD_SECRET="${ENV_SECRET}"
-TEAMS_WEBHOOK_HR="${ENV_TEAMS_HR}"
-TEAMS_WEBHOOK_Business="${ENV_TEAMS_BUSINESS}"
+TEAMS_WEBHOOK_HR=""
+TEAMS_WEBHOOK_Business=""
 EOF
-  ok ".env.production created."
+    fi
+  )
+  chmod 600 .env.production
+  warn "Created starter ${APP_DIR}/.env.production (with auto-generated SITE_PASSWORD_SECRET)."
+  echo "  Next steps:"
+  echo "    1. Edit your secrets: nano ${APP_DIR}/.env.production"
+  echo "    2. Re-run deploy    : cd ${APP_DIR} && bash scripts/deploy.sh"
+  exit 0
 fi
 
+chmod 600 .env.production
 DOMAIN_VAL="$(read_env .env.production DOMAIN)"
 DOMAIN_VAL="${DOMAIN_VAL:-:80}"
 FORM_ENDPOINT_VAL="$(read_env .env.production NEXT_PUBLIC_FORM_ENDPOINT)"
+SITE_PASSWORD_VAL="$(read_env .env.production SITE_PASSWORD)"
+SITE_SECRET_VAL="$(read_env .env.production SITE_PASSWORD_SECRET)"
 TEAMS_HR_VAL="$(read_env .env.production TEAMS_WEBHOOK_HR)"
 TEAMS_BIZ_VAL="$(read_env .env.production TEAMS_WEBHOOK_Business)"
+
+if [[ -z "$SITE_PASSWORD_VAL" ]]; then
+  die "SITE_PASSWORD is empty in ${APP_DIR}/.env.production. Set it and re-run: cd ${APP_DIR} && bash scripts/deploy.sh"
+fi
+if [[ "$SITE_PASSWORD_VAL" == "YourStrongPassword2026!" ]]; then
+  warn "SITE_PASSWORD is still set to the example placeholder in .env.production — change it for security."
+fi
+if [[ -z "$SITE_SECRET_VAL" || "$SITE_SECRET_VAL" == "change-this-to-a-secure-random-32-character-secret-key-in-production" ]]; then
+  die "SITE_PASSWORD_SECRET is missing or still the example placeholder in ${APP_DIR}/.env.production. Generate one with: openssl rand -base64 32"
+fi
 
 if [[ -z "$TEAMS_HR_VAL" ]]; then
   warn "TEAMS_WEBHOOK_HR is empty — /careers/apply will return 500 until configured in .env.production."

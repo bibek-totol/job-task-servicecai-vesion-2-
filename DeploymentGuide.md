@@ -56,7 +56,7 @@ git push origin main
 
 ---
 
-## Step 3: One-Click First Deploy on the VPS
+## Step 3: Create `.env.production` & Deploy on the VPS
 
 SSH into your VPS:
 
@@ -64,25 +64,45 @@ SSH into your VPS:
 ssh root@191.215.59.33
 ```
 
-Run the one-click script (replace with your real domain, password, and Teams webhook URLs):
+1. **Create your separate `.env.production` file** in `/opt/servicechai/.env.production`:
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/bibek-totol/job-task-servicecai-vesion-2-/main/scripts/deploy.sh \
-  | DOMAIN="your-domain.com" \
-    SITE_PASSWORD="YourStrongPassword" \
-    TEAMS_WEBHOOK_HR="https://..." \
-    TEAMS_WEBHOOK_Business="https://..." \
-    bash
-```
+   ```bash
+   mkdir -p /opt/servicechai
+   nano /opt/servicechai/.env.production
+   ```
 
-*(Or run `.\scripts\deploy-remote.ps1 -Action deploy` from Windows PowerShell to run interactively.)*
+   Paste and fill in your real values (generate `SITE_PASSWORD_SECRET` with `openssl rand -base64 32`):
+
+   ```env
+   DOMAIN="your-domain.com"
+   SITE_PASSWORD="YourStrongPassword"
+   SITE_PASSWORD_SECRET="paste-output-of-openssl-rand-base64-32"
+   TEAMS_WEBHOOK_HR="https://..."
+   TEAMS_WEBHOOK_Business="https://..."
+   ```
+
+   Lock down its permissions:
+
+   ```bash
+   chmod 600 /opt/servicechai/.env.production
+   ```
+
+2. **Run the one-click deploy script** (it reads `/opt/servicechai/.env.production` directly):
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/bibek-totol/job-task-servicecai-vesion-2-/main/scripts/deploy.sh | bash
+   ```
+
+   *(If you run this command **before** creating `.env.production`, the script will copy `.env.example` to `/opt/servicechai/.env.production` with a freshly generated `SITE_PASSWORD_SECRET` and stop so you can fill in the remaining values and re-run `cd /opt/servicechai && bash scripts/deploy.sh`.)*
+
+   *(Or run `.\scripts\deploy-remote.ps1 -Action deploy` from Windows PowerShell.)*
 
 ### What `scripts/deploy.sh` does automatically
 1. Checks/installs `git`, `curl`, `openssl`, `ufw`, and Docker Compose v2.
 2. Creates a **2 GB swapfile** (your VPS has `0 B` swap at baseline) for safe Docker builds.
 3. Enables **UFW firewall** allowing only `22/tcp`, `80/tcp`, `443/tcp`, `443/udp`.
-4. Clones your public GitHub repo into `/opt/servicechai`.
-5. Creates `/opt/servicechai/.env.production` (`chmod 600`, auto-generates `SITE_PASSWORD_SECRET`).
+4. Clones your public GitHub repo into `/opt/servicechai` (safely preserving a pre-created `.env.production`).
+5. Validates `/opt/servicechai/.env.production` (and enforces `chmod 600`). If missing, generates a starter `.env.production` from `.env.example` with a random `SITE_PASSWORD_SECRET` and pauses before building.
 6. Builds the Docker image, boots `app-blue` with persistent volumes, checks `/api/health`, and starts **Caddy** to issue your free Let's Encrypt HTTPS certificate.
 
 > **Environment variable tip:** On Linux/Docker, keep **no spaces around `=`** and preserve exact casing (`TEAMS_WEBHOOK_Business`, not `TEAMS_WEBHOOK_BUSINESS`). Edit anytime with `nano /opt/servicechai/.env.production`, then run `bash scripts/update.sh`.

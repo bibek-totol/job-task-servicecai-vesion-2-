@@ -135,7 +135,7 @@ export function Steps({
         <li key={idx}>
           {step.when && <span className="when">{step.when}</span>}
           <h3>{step.title}</h3>
-          <p>{step.text}</p>
+
         </li>
       ))}
     </ol>

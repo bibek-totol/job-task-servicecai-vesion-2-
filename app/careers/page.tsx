@@ -86,13 +86,7 @@ export default function CareersPage() {
             />
           </div>
 
-          <p className="mt-24">
-            <strong style={{ color: "var(--ink-strong)" }}>Benefits:</strong>{" "}
-            <Todo>
-              List your benefits, e.g. transport, meals, health cover, shift allowance,
-              festival bonus
-            </Todo>
-          </p>
+
         </div>
       </section>
 
@@ -110,9 +104,7 @@ export default function CareersPage() {
 
             <div className="card">
               <h3>Live openings</h3>
-              <p>
-                <Todo>Connect a job board or list current openings here</Todo>
-              </p>
+
               <div style={{ marginTop: "auto" }}>
                 <Button href="/careers/apply" variant="mint" arrow>
                   Apply now
@@ -132,9 +124,7 @@ export default function CareersPage() {
             single
           />
           <Steps items={HIRING_STEPS} variant="five" />
-          <p className="mt-24">
-            <Todo>Confirm the steps and timings</Todo>
-          </p>
+
         </div>
       </section>
 
@@ -161,7 +151,7 @@ export default function CareersPage() {
             <div className="card">
               <h3>Shifts</h3>
               <p>
-                We run 24×7. <Todo>Confirm the shift options you offer</Todo>
+                We run 24×7.
               </p>
             </div>
           </div>
@@ -169,10 +159,8 @@ export default function CareersPage() {
           <div className="card card-soft mt-24">
             <h3>Recruitment fraud notice</h3>
             <p>
-              Servicechai never charges a fee at any stage of hiring. We only recruit
-              through this website and our official LinkedIn and Facebook pages{" "}
-              <Todo>add any job portals you use</Todo>. If anyone asks you for money for
-              a job with us, report it to <Todo>careers email</Todo>.
+              Servicechai never charges a fee at any stage of hiring. If anyone asks you for money for
+              a job with us, report it to <a href="mailto:hr@servicechai.com">hr@servicechai.com</a>.
             </p>
           </div>
         </div>

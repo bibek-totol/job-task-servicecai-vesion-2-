@@ -275,11 +275,11 @@ export default function PrivacyPolicyPage() {
                     <strong>Website hosting:</strong> Virtual Private Server in Asia Pacific.
                   </li>
                   <li>
-                    <strong>Form submissions:</strong> Sent from the website to our Microsoft 365 business email and storage, held in Asia Pacific.
+                    <strong>Form submissions:</strong> Sent from the website to our  business email and storage, held in Asia Pacific.
                   </li>
                   <li>
                     <strong>CVs and applications:</strong> Kept in{" "}
-                    HR folder in SharePoint, accessible only to our HR team and the managers hiring for that role.
+                    HR folder, accessible only to our HR team and the managers hiring for that role.
                   </li>
                   <li>
                     <strong>Enquiries and proposals:</strong> Kept in our CRM open only to

@@ -168,8 +168,8 @@ export default function IndustriesPage() {
               <p className="eyebrow sky">Scale &amp; proof</p>
               <h3>Rapid Surge Ramps</h3>
               <p>
-                Fitted-out seats across Dhaka and Chattogram allow rapid ramp-up
-                for national SIM registration drives and seasonal promos.
+                Fitted-out seats across Dhaka and Chattogram allow rapid ramp-up.
+
               </p>
               <ul className="proof-stats-grid">
                 <li>

@@ -148,15 +148,17 @@ const LEADERS_EXEC = [
     role: "VP - Strategy, Chief of Staff ",
     bio: "25+ years in CX strategy, workforce management, data analytics and business support. Formerly Genex, Robi and Kallol Group of Industries.",
   },
+
+];
+
+const LEADERS_DELIVERY = [
+
   {
     initials: "IS",
     name: "Md. Imran Shahriar",
     role: "General Manager, IT",
     bio: "16+ years in IT infrastructure, network security, DC operations and digital transformation. Formerly Qubee, Samsung C&T, Bashundhara Group and Genex Infosys.",
   },
-];
-
-const LEADERS_DELIVERY = [
   {
     initials: "SP",
     name: "Shah Paran",
@@ -170,17 +172,18 @@ const LEADERS_DELIVERY = [
     bio: "20+ years across customer experience, operations and capability development. Formerly DHL Express, Banglalink, Citycell and Grameen Health-Tech.",
   },
   {
-    initials: "DC",
-    name: "Darshan R Chowdhury",
-    role: "Site Head, Service Delivery - Chattogram",
-    bio: "11+ years in CX, service delivery and business transitions, with workforce planning and QA. Formerly Genex Infosys.",
-  },
-  {
     initials: "RR",
     name: "Raihana Rafiq",
     role: "Senior Manager, People & Culture",
     bio: "12+ years in workplace culture, engagement and talent development — the work behind our low attrition. Formerly Genex, Riseup Labs and SSL.",
   },
+  {
+    initials: "DC",
+    name: "Darshan R Chowdhury",
+    role: "Site Head, Service Delivery - Chattogram",
+    bio: "11+ years in CX, service delivery and business transitions, with workforce planning and QA. Formerly Genex Infosys.",
+  },
+
 ];
 
 const OP_GOV = [
@@ -309,7 +312,7 @@ export default function AboutPage() {
                 </div>
                 <h3>{l.name}</h3>
                 <p className="role">{l.role}</p>
-                <p className="bio">{l.bio}</p>
+                {/* <p className="bio">{l.bio}</p> */}
               </article>
             ))}
           </div>
@@ -328,7 +331,7 @@ export default function AboutPage() {
                 </div>
                 <h3>{l.name}</h3>
                 <p className="role">{l.role}</p>
-                <p className="bio">{l.bio}</p>
+                {/* <p className="bio">{l.bio}</p> */}
               </article>
             ))}
           </div>

@@ -488,11 +488,6 @@ export default function AboutPage() {
 
           <div className="grid grid-2">
             <article className="centre-card">
-              <div className="photo-ph">
-                Photo: Dhaka delivery floor
-                <br />
-                (replace with a real image)
-              </div>
               <div className="centre-body">
                 <h3>Dhaka Service Delivery Centre</h3>
                 <address className="address">
@@ -503,11 +498,6 @@ export default function AboutPage() {
             </article>
 
             <article className="centre-card">
-              <div className="photo-ph">
-                Photo: Chattogram delivery floor
-                <br />
-                (replace with a real image)
-              </div>
               <div className="centre-body">
                 <h3>Chattogram Service Delivery Centre</h3>
                 <address className="address">

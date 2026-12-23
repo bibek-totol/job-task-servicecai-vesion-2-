@@ -89,7 +89,7 @@ export default function PrivacyPolicyPage() {
                   </li>
                   <li>
                     Privacy contact:{" "}
-                    <a href="mailto:info@servicechai.com">info@servicechai.com</a>
+                    <a href="mailto:connect@servicechai.com">connect@servicechai.com</a>
                   </li>
                 </ul>
 
@@ -455,8 +455,8 @@ export default function PrivacyPolicyPage() {
                 <ol className="legal-list-ordered">
                   <li>
                     Email{" "}
-                    <a href="mailto:info@servicechai.com?subject=Privacy%20request">
-                      info@servicechai.com
+                    <a href="mailto:connect@servicechai.com?subject=Privacy%20request">
+                      connect@servicechai.com
                     </a>{" "}
                     with the subject line “Privacy request”, or write to us at our
                     registered address.
@@ -575,7 +575,7 @@ export default function PrivacyPolicyPage() {
                   <div className="legal-contact-meta">
                     <span>
                       Email:{" "}
-                      <a href="mailto:info@servicechai.com">info@servicechai.com</a>
+                      <a href="mailto:connect@servicechai.com">connect@servicechai.com</a>
                     </span>
                     <span>
                       Phone: <a href="tel:+8809606557799">+880 9606 557799</a>

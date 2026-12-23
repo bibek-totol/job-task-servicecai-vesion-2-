@@ -114,7 +114,7 @@ export default function ContactPage() {
               <div className="card">
                 <h3>Direct lines</h3>
                 <p>
-                  <a href="mailto:info@servicechai.com">info@servicechai.com</a>
+                  <a href="mailto:connect@servicechai.com">connect@servicechai.com</a>
                   <br />
                   <a href="tel:+8809606557799">+880 9606 557799</a>
                 </p>

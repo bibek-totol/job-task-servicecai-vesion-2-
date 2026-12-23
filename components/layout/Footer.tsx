@@ -106,7 +106,7 @@ export function Footer() {
                 Level 15 &amp; 16, SF Tower, 2 Agrabad C/A, Chattogram
               </p>
               <p>
-                <a href="mailto:info@servicechai.com">info@servicechai.com</a>
+                <a href="mailto:connect@servicechai.com">connect@servicechai.com</a>
                 <br />
                 <a href="tel:+8809606557799">+880 9606 557799</a>
               </p>

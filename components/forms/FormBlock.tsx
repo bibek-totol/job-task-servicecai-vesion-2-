@@ -276,7 +276,7 @@ export function FormBlock({
       if (!res.ok) {
         setError(
           payload?.error ||
-          "Form submission failed. Please try again later or email us at info@servicechai.com."
+          "Form submission failed. Please try again later or email us at connect@servicechai.com."
         );
         return;
       }
@@ -288,7 +288,7 @@ export function FormBlock({
       setIsSent(true);
     } catch (err: unknown) {
       console.error(err);
-      setError("There was a problem sending your enquiry. Please try again or email us directly at info@servicechai.com.");
+      setError("There was a problem sending your enquiry. Please try again or email us directly at connect@servicechai.com.");
     } finally {
       setIsSubmitting(false);
     }

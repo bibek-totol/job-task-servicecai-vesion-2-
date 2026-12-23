@@ -21,15 +21,10 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/why-bangladesh",
   title: "Why Bangladesh for Offshore CX | Servicechai",
   description:
-    "Up to 30% lower cost than India and the Philippines, ~15% attrition and COPC-compliant quality. See the full case for Bangladesh.",
+    "Up to 30% lower cost , ~15% attrition and COPC-compliant quality. See the full case for Bangladesh.",
 });
 
-const ATTRITION_ROWS = [
-  ["Servicechai, Bangladesh", <span key="0" className="num">~15%</span>, "Servicechai operating data"],
-  ["Philippines contact centres", "31%", "CCAP, 2022"],
-  ["India BPM industry", "25–30%", "Nasscom–Deloitte BPM Survey 2025"],
-  ["Contact centres worldwide", "30–45%", "Insignia Resources, 2025"],
-];
+
 
 const TRANSITION_STEPS = [
   {
@@ -225,12 +220,7 @@ export default function WhyBangladeshPage() {
             <Leaderboard />
           </div>
 
-          <Table
-            headers={["Market", "Annual agent attrition", "Source"]}
-            rows={ATTRITION_ROWS}
-            highlightIndex={0}
-            caption="Annual agent attrition by market"
-          />
+
         </div>
       </section>
 

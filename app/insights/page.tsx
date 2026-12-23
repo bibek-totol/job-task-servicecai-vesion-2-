@@ -13,7 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 const ARTICLES = [
   {
-    title: "Bangladesh vs the Philippines vs India for customer support",
+    title: "Customer support",
     desc: "Cost and quality compared, with sources.",
   },
   {

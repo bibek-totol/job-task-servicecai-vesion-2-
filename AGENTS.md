@@ -105,7 +105,7 @@ The site consists of **31 distinct pages** (21 content pages, 7 dedicated form p
 | | `/industries/ed-tech/` | Ed-tech Student Support Outsourcing | Request a proposal |
 | | `/industries/e-commerce/` | E-commerce Customer Support Outsourcing | Request a proposal |
 | **Why Bangladesh** | `/why-bangladesh/` | Why Bangladesh for Offshore CX | Download cost comparison |
-| | `/why-bangladesh/cost-comparison/` | Cost Comparison: Bangladesh vs India & Philippines | Download PDF |
+| | `/why-bangladesh/cost-comparison/` | Cost Comparison: Servicechai | Download PDF |
 | **Company** | `/about/` | About Servicechai \| CX Management from Bangladesh | Book a site visit |
 | | `/careers/` | Careers \| CX Jobs in Dhaka & Chattogram | Apply for a role |
 | | `/investors/` | Investors \| Servicechai | Investor enquiry |
@@ -196,7 +196,7 @@ Brand styles originate from the logo and `styles.css`. Configure them in `app/gl
 
 ### 5.2 Interactive & Content Components
 - **`HubGraphic.tsx`:** Omnichannel circular hub diagram in the Home Hero. Displays central logo mark, concentric rings, and 7 channel chips (Voice, Chat, Email, Social, Back office, Messaging, Agentic AI).
-- **`AttritionChart.tsx`:** Interactive/accessible bar chart comparing Servicechai (~15%) against Philippines (31%), India (25–30%), and Global Benchmark (30–45%), citing CCAP, Nasscom-Deloitte, and Insignia Resources.
+
 - **`AiTranscript.tsx`:** Sample conversation card demonstrating humanized AI agent handling a duplicate billing intent and warm hand-off to a human specialist.
 - **`LeadershipGrid.tsx`:** Executive committee (4 members) and Delivery leadership (4 members) with avatar initials, roles, and experience summaries.
 - **`FaqAccordion.tsx`:** Accessible `<details>` / `<summary>` accordions with smooth open/close indicators.

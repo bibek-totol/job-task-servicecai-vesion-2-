@@ -6,7 +6,7 @@ import { FormBlock, type FormFieldDef } from "@/components/forms/FormBlock";
 
 export const metadata: Metadata = buildPageMetadata({
   path: "/why-bangladesh/cost-comparison",
-  title: "Cost Comparison: Bangladesh vs India & the Philippines | Servicechai",
+  title: "Cost Comparison: Servicechai",
   description:
     "See how a Servicechai team compares with traditional offshore destinations on fully loaded cost per FTE, and where the saving comes from.",
 });

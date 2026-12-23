@@ -36,7 +36,6 @@ const ROUTES: Array<{
   { path: "/contact/request-a-proposal", changeFrequency: "monthly", priority: 0.7 },
   { path: "/contact/site-visit", changeFrequency: "monthly", priority: 0.7 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

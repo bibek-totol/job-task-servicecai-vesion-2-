@@ -13,8 +13,18 @@
 		-Server
 	}
 
-	# Managed automatically by scripts/deploy.sh, update.sh, and rollback.sh
-	import /etc/caddy/dynamic/upstream.caddy
+	# Permanently deleted pages with no replacement (returns HTTP 410 Gone for faster search de-indexing).
+	# Add any other removed old-site URLs here (space-separated, with and without trailing slash).
+	@gone path /terms /terms/
+	handle @gone {
+		header X-Robots-Tag "noindex"
+		respond "410 Gone - This page has been permanently removed." 410
+	}
+
+	handle {
+		# Managed automatically by scripts/deploy.sh, update.sh, and rollback.sh
+		import /etc/caddy/dynamic/upstream.caddy
+	}
 
 	log {
 		output stdout

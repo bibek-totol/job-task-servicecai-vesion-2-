@@ -61,7 +61,7 @@ export function SolutionsSection() {
             <h2>What we run for you</h2>
           </div>
           <LinkArrow href="/solutions" className="hover:!text-white transition-colors">
-            All solutions
+            All Offerings
           </LinkArrow>
         </div>
 

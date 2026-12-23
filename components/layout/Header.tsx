@@ -278,7 +278,7 @@ export function Header() {
                   onClick={() => handleNavClick("/solutions")}
                   className="nav-trigger"
                 >
-                  Solutions
+                  Our Offerings
                   <span
                     className="nav-chevron-btn"
                     onClick={(e) => {

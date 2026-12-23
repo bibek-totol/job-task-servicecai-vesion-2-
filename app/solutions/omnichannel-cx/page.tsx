@@ -53,7 +53,7 @@ export default function OmnichannelCxPage() {
       <PageHero
         crumbs={[
           { label: "Home", href: "/" },
-          { label: "Solutions", href: "/solutions" },
+          { label: "Our Offerings", href: "/solutions" },
           { label: "Omnichannel CX management" },
         ]}
         eyebrow="Omnichannel CX management"

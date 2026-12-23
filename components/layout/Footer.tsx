@@ -55,7 +55,7 @@ export function Footer() {
 
           {/* Solutions Col */}
           <div className="footer-col">
-            <h2>Solutions</h2>
+            <h2>Our Offerings</h2>
             <ul>
               {SOLUTIONS_LINKS.map((link) => (
                 <li key={link.href}>

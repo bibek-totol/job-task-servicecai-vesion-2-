@@ -53,7 +53,7 @@ export default function BackOfficeBpmPage() {
         intro="Your front line is only as fast as your back office. We run the back-office work that keeps customer journeys moving, to your SLA and as per your audit standards."
         crumbs={[
           { label: 'Home', href: '/' },
-          { label: 'Solutions', href: '/solutions' },
+          { label: 'Our Offerings', href: '/solutions' },
           { label: 'Back office & BPM' },
         ]}
         buttons={[

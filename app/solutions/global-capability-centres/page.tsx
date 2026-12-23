@@ -33,7 +33,7 @@ export default function GlobalCapabilityCentresPage() {
         intro="A global capability centre (GCC) supports a company’s global operations through technology, talent and innovation. We help you build one in Bangladesh — with your processes, your culture and our operating experience."
         crumbs={[
           { label: 'Home', href: '/' },
-          { label: 'Solutions', href: '/solutions' },
+          { label: 'Our Offerings', href: '/solutions' },
           { label: 'Global capability centres' },
         ]}
         buttons={[

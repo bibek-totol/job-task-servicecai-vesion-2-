@@ -25,7 +25,7 @@ export default function CxConsultingAnalyticsPage() {
         intro="The cheapest contact is the one your customer never needs to make. We find out why customers get in touch, fix the causes upstream and train your teams to handle the rest well."
         breadcrumbs={[
           { label: 'Home', href: '/' },
-          { label: 'Solutions', href: '/solutions' },
+          { label: 'Our Offerings', href: '/solutions' },
           { label: 'CX consulting & analytics' },
         ]}
         buttons={[

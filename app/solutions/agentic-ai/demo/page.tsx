@@ -57,7 +57,7 @@ export default function AiDemoPage() {
       <PageHero
         crumbs={[
           { label: "Home", href: "/" },
-          { label: "Solutions", href: "/solutions/" },
+          { label: "Our Offerings", href: "/solutions/" },
           { label: "Agentic AI", href: "/solutions/agentic-ai/" },
           { label: "Demo" },
         ]}

@@ -58,7 +58,7 @@ export default function AgenticAiPage() {
       <PageHero
         crumbs={[
           { label: "Home", href: "/" },
-          { label: "Solutions", href: "/solutions" },
+          { label: "Our Offerings", href: "/solutions" },
           { label: "Agentic AI voice & chat" },
         ]}
         eyebrow="Agentic AI voice & chat"

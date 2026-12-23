@@ -86,7 +86,7 @@ const ABOUT_ITEMS: NavSubItem[] = [
   },
   {
     title: "Leadership",
-    desc: "140+ years of combined operating experience.",
+    desc: "150+ years of combined operating experience.",
     href: "/about#leadership",
   },
   {

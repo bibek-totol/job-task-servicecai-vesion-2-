@@ -278,7 +278,7 @@ export default function WhyBangladeshPage() {
               items={[
                 "100% feedback on audited transactions",
                 "Calibration with your quality team",
-                "140+ years of combined leadership experience",
+                "150+ years of combined leadership experience",
               ]}
             />
           </div>

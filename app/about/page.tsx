@@ -18,14 +18,14 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/about",
   title: "About Servicechai | CX Management from Bangladesh",
   description:
-    "Servicechai runs customer experience, BPM and GCC operations from Dhaka and Chattogram, led by a team with 140+ years of experience.",
+    "Servicechai runs customer experience, BPM and GCC operations from Dhaka and Chattogram, led by a team with 150+ years of experience.",
 });
 
 const STATS = [
   { value: "500+", label: "professionals" },
   { value: "30,000", label: "sq ft" },
   { value: "~15%", label: "attrition" },
-  { value: "140+", label: "years of leadership experience" },
+  { value: "150+", label: "years of leadership experience" },
 ];
 
 const COMPANY_VALUES = [

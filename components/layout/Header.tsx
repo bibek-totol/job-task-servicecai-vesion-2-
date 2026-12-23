@@ -318,7 +318,7 @@ export function Header() {
 
                   <div className="mega-foot">
                     <Link className="link-arrow" href="/solutions" scroll={false} onClick={() => handleNavClick("/solutions")}>
-                      All solutions
+                      All Offerings
                       <Icon name="arrow" size={16} strokeWidth={2} />
                     </Link>
                   </div>

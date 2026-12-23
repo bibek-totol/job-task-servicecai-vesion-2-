@@ -160,7 +160,7 @@ const LEADERS_EXEC: Leader[] = [
   {
     initials: "DG",
     name: "Dipto",
-    role: "Chief Executive Officer",
+    role: "CEO",
     bio: "20+ years in global BPM with iSON Xperiences, Reliance Jio, Startek and Genex Infosys.",
     image: "/assets/img/team/Dipto Ghosal.jpg",
     linkedin: "https://bd.linkedin.com/in/dipto-ghosal",
@@ -272,7 +272,7 @@ export default function AboutPage() {
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
         eyebrow="About Servicechai"
-        title="Experience, reimagined"
+        title="Experience Reimagined"
         intro="Servicechai is a customer experience management company. We run customer care, agentic AI and back-office operations for brands in Bangladesh and abroad, from two delivery centres in Dhaka and Chattogram."
         stats={STATS}
       />

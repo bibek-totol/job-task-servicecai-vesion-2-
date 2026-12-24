@@ -3387,6 +3387,20 @@ fieldset.field {
   color: var(--faint);
 }
 
+.footer-credit {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, .06);
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+
+.footer-credit strong {
+  color: var(--mint);
+  font-weight: 600;
+}
+
 .footer-bottom ul {
   list-style: none;
   display: flex;

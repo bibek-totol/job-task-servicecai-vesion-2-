@@ -137,7 +137,7 @@ ssh root@191.215.59.33
      ```
    - **From Windows PowerShell:**
      ```powershell
-     .\scripts\deploy-remote.ps1 -Action update
+     .\scripts\deploy-remote.ps1 -Action update 
      ```
 
 The live container keeps serving traffic while the standby slot builds, boots, and passes `/api/health`. Caddy switches over gracefully, drains the old slot for 5 seconds, and stops it. Existing CVs, RFPs, and queued jobs stay intact inside the shared Docker volumes.

@@ -160,6 +160,10 @@ export function Footer() {
             </li>
           </ul>
         </div>
+        <p className="footer-credit">
+          Developed by{" "}
+          <strong>Servicechai Software Development Team</strong>
+        </p>
       </div>
     </footer>
   );
